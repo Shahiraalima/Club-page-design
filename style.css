@@ -1,0 +1,118 @@
+* {
+    font-family: sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+nav {
+    height: 80px;
+    background-color: #E6D9EB;
+    padding: 0px 80px 0px 100px;
+    justify-content: space-between;
+    display: flex;
+    align-items: center;
+}
+
+nav .logo-heading {
+    text-decoration: none;
+    color: #5d015d;
+    font-size: 33px;
+    font-weight: 600;
+}
+
+nav .menu-btn i {
+    color: #5d015d;
+    font-size: 22px;
+    cursor: pointer;
+    display: none;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav ul li {
+    margin: 0 5px;
+    font-size: 17px;
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+
+nav ul li a{
+    text-decoration: none;
+    color: #5d015d;
+    border-radius: 5px;
+    padding: 5px;
+}
+
+nav ul li a:hover,
+nav ul li a.active,
+nav button:hover{
+    background-color: #5d015d;
+    color: white;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+nav button {
+    font-size: 17px;
+    font-weight: 300;
+    letter-spacing: 1px;
+    border-radius: 5px;
+    padding: 3px;
+    border: none;
+    cursor: pointer;
+    background-color: rgb(156, 115, 163);
+    color: white;
+}
+
+#click {
+    display: none;
+}
+
+@media (max-width: 940px) {
+    nav .menu-btn i {
+        display: block;
+    }
+
+    nav ul {
+        position: fixed;
+        display: block;
+        left: -100%;
+        top: 80px;
+        background-color: rgb(156, 115, 163);
+        text-align: center;
+        width: 100%;
+        height: 100vh;
+        transition: all 0.3s ease;
+    }
+
+    nav ul li {
+        display: block;
+        font-size: 25px;
+        margin: 60px 0;
+    }
+
+    nav ul li a {
+        color: white;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active{
+        background-color: white;
+        color: #5d015d;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    #click:checked ~ ul {
+        left: 0%;
+    }
+
+    #click:checked ~.menu-btn i:before {
+        content: "\f00d";
+    }
+
+}
