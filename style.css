@@ -32,7 +32,8 @@ nav .menu-btn i {
   display: none;
 }
 
-nav ul {
+nav ul,
+.footer ul {
   display: flex;
   list-style: none;
 }
@@ -143,32 +144,31 @@ nav button {
   width: 80px;
 }
 .hr {
-    top: 50%;
-    left: 10%;
-    animation-delay: 1.8s;
+  top: 50%;
+  left: 10%;
+  animation-delay: 1.8s;
 }
 .spoj {
-    top: 80%;
-    animation-delay: 0.5s;
+  top: 80%;
+  animation-delay: 0.5s;
 }
 .toph {
-    width: 80px;
-    top: 15%;
-    left: 10%;
+  width: 80px;
+  top: 15%;
+  left: 10%;
 }
 .lo {
-    top: 15%;
-    right: 50%;
+  top: 15%;
+  right: 50%;
 }
 .cses {
-    top: 20%;
-    right: 5%;
+  top: 20%;
+  right: 5%;
 }
 .uva {
-    top: 50%;
-    right: 10%;
+  top: 50%;
+  right: 10%;
 }
-
 
 @keyframes float {
   0% {
@@ -199,12 +199,46 @@ nav button {
   letter-spacing: 2px;
   font-weight: 700;
   margin: 0;
+  color: #d1d5db;
 }
 
 .sgipc-sub {
-  color: rgb(187, 183, 183);
+  color: #bfd4f3;
   margin-top: 60px;
   font-size: 20px;
+}
+
+/* footer section  */
+footer {
+  background-color: rgb(156, 115, 163);
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  background: rgba(15, 23, 42, 0.9);
+}
+
+.footer .divider {
+  border-top: 1px solid #bfd4f3;
+  margin: 0 20px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 30px;
+}
+
+.footer ul li a,
+p {
+  text-decoration: none;
+  color: #bfd4f3;
+}
+
+.footer ul li a:hover {
+  color: white;
 }
 
 @media (max-width: 940px) {
