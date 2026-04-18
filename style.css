@@ -1,3 +1,46 @@
+:root {
+  --primary: rgb(156, 115, 163);
+  --dark: rgba(15, 23, 42, 0.9);
+  --accent: #38bdf8;
+  --muted: #bfd4f3;
+}
+
+/* Reutilized sections */
+.flex {
+  display: flex;
+}
+
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.flex-space {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+ul {
+  display: flex;
+  list-style: none;
+}
+
+.dark-bg {
+  background-color: var(--dark);
+}
+
+.light-bg {
+  background-color: var(--primary);
+}
+
+/* Reset */
 * {
   font-family: sans-serif;
   margin: 0;
@@ -5,20 +48,10 @@
   box-sizing: border-box;
 }
 
-:root {
-    --primary: rgb(156, 115, 163);
-    --dark: rgba(15, 23, 42, 0.9);
-
-}
-
 /* Navigation Bar */
 nav {
   height: 80px;
-  background-color: var(--dark);
   padding: 0px 60px 0px 80px;
-  justify-content: space-between;
-  display: flex;
-  align-items: center;
   position: fixed;
   z-index: 1000;
   width: 100%;
@@ -38,12 +71,6 @@ nav .menu-btn i {
   display: none;
 }
 
-nav ul,
-.footer ul {
-  display: flex;
-  list-style: none;
-}
-
 nav ul li {
   margin: 0 5px;
   font-size: 17px;
@@ -54,7 +81,6 @@ nav ul li {
 nav ul li a {
   text-decoration: none;
   color: white;
-  border-radius: 5px;
   padding: 5px;
 }
 
@@ -68,7 +94,7 @@ nav button:hover {
   text-underline-offset: 5px;
 }
 
-nav button {
+/* nav button {
   font-size: 17px;
   font-weight: 300;
   letter-spacing: 1px;
@@ -78,7 +104,7 @@ nav button {
   cursor: pointer;
   background-color: var(--primary);
   color: white;
-}
+} */
 
 #click {
   display: none;
@@ -87,10 +113,6 @@ nav button {
 /* Hero Section  */
 .hero {
   height: 100vh;
-  background-color: var(--primary);
-  display: flex;
-  justify-content: center;
-  align-items: center;
   text-align: center;
   position: relative;
 }
@@ -189,10 +211,6 @@ nav button {
 }
 
 .hero-content {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
   color: white;
   z-index: 5;
   margin-left: 28px;
@@ -215,23 +233,12 @@ nav button {
 }
 
 /* Quick link section */
-.upper-back {
-    background-color: var(--dark);
-}
 .quick {
-  
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
   padding: 40px 100px;
   position: relative;
 }
 
 .quick-logo {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
   padding-left: 100px;
 }
 
@@ -242,21 +249,15 @@ nav button {
   margin-top: 10px;
 }
 
-.quick-links {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-}
-
 .title {
-    font-size: 22px;
-    letter-spacing: 1px;
-    font-weight: 500;
-    color: white;
+  font-size: 22px;
+  letter-spacing: 1px;
+  font-weight: 500;
+  color: white;
 }
 
 .quick-links li {
-    margin: 8px;
+  margin: 8px;
 }
 
 .quick-links a {
@@ -266,33 +267,18 @@ nav button {
 }
 
 .quick-links a:hover {
-    color: white;
-    text-decoration: underline;
-    text-underline-offset: 3px;
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
-
 
 /* footer section  */
-footer,
-.quick-section {
-  background-color: var(--primary);
-}
-
-.footer {
-  display: flex;
-  flex-direction: column;
-  background: var(--dark);
-}
-
 .divider {
   border-top: 1px solid #bfd4f3;
   margin: 0 20px;
 }
 
 .footer-content {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
   padding: 20px 30px;
 }
 
@@ -350,5 +336,3 @@ p {
     content: "\f00d";
   }
 }
-
-
