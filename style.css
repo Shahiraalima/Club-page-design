@@ -3,6 +3,7 @@
   --dark: rgba(15, 23, 42, 0.9);
   --accent: #38bdf8;
   --muted: #bfd4f3;
+  --text: #d1d5db;
 }
 
 /* Reutilized sections */
@@ -59,7 +60,7 @@ nav {
 
 nav .logo-heading {
   text-decoration: none;
-  color: white;
+  color:#d1d5db;
   font-size: 33px;
   font-weight: 600;
 }
@@ -80,7 +81,7 @@ nav ul li {
 
 nav ul li a {
   text-decoration: none;
-  color: white;
+  color:#d1d5db;
   padding: 5px;
 }
 
@@ -239,7 +240,9 @@ nav button:hover {
 }
 
 .quick-logo {
-  padding-left: 100px;
+  align-items: center;
+  display: flex;
+  flex-direction: column;
 }
 
 .quick-logo p {
@@ -251,9 +254,9 @@ nav button:hover {
 
 .title {
   font-size: 22px;
-  letter-spacing: 1px;
-  font-weight: 500;
-  color: white;
+  letter-spacing: 1.5px;
+  font-weight: bold;
+  color: var(--text);
 }
 
 .quick-links li {
@@ -334,5 +337,35 @@ p {
 
   #click:checked ~ .menu-btn i:before {
     content: "\f00d";
+  }
+
+  .quick {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 30px;
+    gap: 30px;
+  }
+
+  .quick-logo {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: row;
+    justify-content: center;
+    padding: 10px;
+  }
+
+  .quick-logo img {
+    margin-right: 10px;
+  }
+  .quick-logo p {
+    font-size: 35px;
+    margin-bottom: 4px;
+  }
+
+  .quick ul {
+    display: flex;
+    flex-direction: column;
   }
 }
