@@ -10,8 +10,9 @@
 </head>
 
 <body>
+    <!-- Navigation Bar with Club Logo -->
     <header>
-        <nav class="dark-bg flex-space">
+        <nav class="flex-space">
             <span><a href="#" class="logo-heading">SGIPC</a></span>
             <input type="checkbox" id="click">
             <label for="click" class="menu-btn"><i class="fas fa-bars"></i></label>
@@ -25,9 +26,11 @@
             <!-- <Button class="join">Join</Button> -->
         </nav>
     </header>
+
+    <!-- Hero Section -->
     <section class="hero light-bg flex-center">
         <div class="logo-wrapper">
-            <img src="./images/sgipc-logo.png" alt="" class="logo-image">
+            <img src="images/sgipc-logo.png" alt="" class="logo-image">
             <img src="./images/codeforces.png" class="node cf">
             <img src="./images/codechef.png" class="node cc">
             <img src="./images/leetcode.png" class="node lc">
@@ -49,6 +52,35 @@
         </div>
     </section>
 
+    <!-- Countdown for next contest -->
+    <section class="rest">
+        <div class="countdown flex-space flex-col">
+            <div class="sec-header flex-space"><i class="fas fa-clock" style="font-size: 1.5rem;"></i> Next Contest</div>
+            <div class="sec-subheader">SGIPC Monthly Contest #24</div>
+            <div class="countdown-timer" >
+                    <div class="countdown-box flex-col">
+                        <div class="countdown-value">00</div>
+                        <div class="countdown-label">Days</div>
+                    </div>
+                    <div class="countdown-box flex-col">
+                        <div class="countdown-value">00</div>
+                        <div class="countdown-label">Hours</div>
+                    </div>
+                    <div class="countdown-box flex-col">
+                        <div class="countdown-value">00</div>
+                        <div class="countdown-label">Minutes</div>
+                    </div>
+                    <div class="countdown-box flex-col">
+                        <div class="countdown-value">00</div>
+                        <div class="countdown-label">Seconds</div>
+                    </div>
+            </div>
+            <button class="reg-btn">Register Now <i class="fas fa-arrow-right"></i></button>
+            <button class="view">View all contests</button>
+        </div>
+    </section>
+
+    <!-- Quick Links Section -->
     <section class="quick-section light-bg">
         <div class="dark-bg">
             <div class="divider"></div>
@@ -57,29 +89,33 @@
                     <img src="./images/sgipc-logo.png" width="65px">
                     <p>SGIPC</p>
                 </div>
-                <ul class="quick-links flex-col">
+                <div class="quick-links">
+                    <ul class="flex-col">
                     <li class="title">About us</li>
                     <li><a href="#">Home</a></li>
                     <li><a href="#">Community</a></li>
                     <li><a href="#">About</a></li>
                 </ul>
-                <ul class="quick-links flex-col">
+                <ul class="flex-col">
                     <li class="title">Support</li>
                     <li><a href="#">Contact</a></li>
                     <li><a href="#">FAQs</a></li>
                     <li><a href="#">Terms</a></li>
                 </ul>
-                <ul class="quick-links flex-col">
+                <ul class="flex-col">
                     <li class="title">Follow us</li>
                     <li><a href="#">Email</a></li>
                     <li><a href="#">Facebook</a></li>
                     <li><a href="#">LinkedIn</a></li>
                 </ul>
+                </div>
+                
             </div>
         </div>
 
     </section>
 
+    <!-- Footer section -->
     <footer class="light-bg">
         <div class="footer dark-bg flex-col">
             <div class="divider"></div>
@@ -90,9 +126,7 @@
                     <li><a href="#">Terms of Service</a></li>
                 </ul>
             </div>
-
         </div>
-
     </footer>
 
     </div>

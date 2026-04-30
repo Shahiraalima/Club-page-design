@@ -1,44 +1,29 @@
 :root {
-  --primary: rgb(156, 115, 163);
-  --dark: rgba(15, 23, 42, 0.9);
+  --primary: #030213;
+  --primary-foreground: #ffffff;
+
+  --secondary: oklch(0.95 0.0058 264.53);
+  --secondary-foreground: #030213;
+
   --accent: #38bdf8;
-  --muted: #bfd4f3;
-  --text: #d1d5db;
-}
+  --accent-foreground: #030213;
 
-/* Reutilized sections */
-.flex {
-  display: flex;
-}
+  --destructive: #d4183d;
+  --destructive-foreground: #ffffff;
 
-.flex-center {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
+  --muted: #ececf0;
+  --muted-foreground: #717182;
 
-.flex-space {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
+  --border: rgba(0, 0, 0, 0.1);
+  --input-bg: #f3f3f5;
 
-.flex-col {
-  display: flex;
-  flex-direction: column;
-}
+  --foreground: #d1d5db;
+  --background: #0f172a;
 
-ul {
-  display: flex;
-  list-style: none;
-}
+  --card-bg: #1e293b;
+  --card-foreground: #d1d5db;
 
-.dark-bg {
-  background-color: var(--dark);
-}
-
-.light-bg {
-  background-color: var(--primary);
+  --radius: 0.625rem;
 }
 
 /* Reset */
@@ -49,6 +34,45 @@ ul {
   box-sizing: border-box;
 }
 
+body {
+  background-color: var(--background);
+  color: #d1d5db;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* Utility */
+.flex {
+  display: flex;
+}
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.flex-space {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.flex-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+ul {
+  display: flex;
+  list-style: none;
+}
+
+.dark-bg {
+  background-color: var(--background);
+}
+.light-bg {
+  background-color: var(--primary);
+}
+
 /* Navigation Bar */
 nav {
   height: 80px;
@@ -56,17 +80,18 @@ nav {
   position: fixed;
   z-index: 1000;
   width: 100%;
+  backdrop-filter: blur(10px);
 }
 
 nav .logo-heading {
   text-decoration: none;
-  color:#d1d5db;
+  color: var(--foreground);
   font-size: 33px;
   font-weight: 600;
 }
 
 nav .menu-btn i {
-  color: #fff;
+  color: var(--foreground);
   font-size: 22px;
   cursor: pointer;
   display: none;
@@ -81,31 +106,19 @@ nav ul li {
 
 nav ul li a {
   text-decoration: none;
-  color:#d1d5db;
+  color: var(--primary-foreground);
   padding: 5px;
 }
 
 nav ul li a:hover,
 nav ul li a.active,
 nav button:hover {
-  color: #38bdf8;
+  color: var(--accent);
   transition: all 0.3s ease;
   cursor: pointer;
   text-decoration: underline;
   text-underline-offset: 5px;
 }
-
-/* nav button {
-  font-size: 17px;
-  font-weight: 300;
-  letter-spacing: 1px;
-  border-radius: 5px;
-  padding: 3px;
-  border: none;
-  cursor: pointer;
-  background-color: var(--primary);
-  color: white;
-} */
 
 #click {
   display: none;
@@ -131,14 +144,14 @@ nav button:hover {
   left: 50%;
   z-index: 1;
   transform: translate(-50%, -50%);
-  opacity: 0.7;
+  opacity: 0.05;
+  pointer-events: none;
 }
 
 /* dark overlay on logo */
 .overlay {
   position: absolute;
   inset: 0;
-  background: var(--dark);
   z-index: 4;
 }
 
@@ -146,7 +159,7 @@ nav button:hover {
   position: absolute;
   width: 60px;
   z-index: 4;
-  filter: grayscale(10%) brightness(40%);
+  filter: grayscale(30%) brightness(15%);
   animation: float 4s ease-in-out infinite;
   transition: 0.3s;
 }
@@ -156,6 +169,7 @@ nav button:hover {
   left: 25%;
   animation-delay: 0s;
 }
+
 .cc {
   top: 75%;
   left: 20%;
@@ -212,25 +226,118 @@ nav button:hover {
 }
 
 .hero-content {
-  color: white;
+  color: var(--primary-foreground);
   z-index: 5;
-  margin-left: 28px;
+  margin-left: 5px;
   position: relative;
-  top: 42%;
+  top: 38%;
 }
 
 .sgipc {
-  font-size: 80px;
+  font-size: 6rem;
   letter-spacing: 2px;
   font-weight: 700;
   margin: 0;
-  color: #d1d5db;
+  color: var(--foreground);
 }
 
 .sgipc-sub {
-  color: #bfd4f3;
-  margin-top: 60px;
+  color: var(--muted);
+  margin-top: 55px;
   font-size: 20px;
+}
+
+/* Countdown section */
+.rest {
+  padding: 2rem 1rem;
+  /* max-width: 1200px; */
+  margin: 0 auto;
+}
+
+.countdown {
+  text-align: center;
+  gap: 1rem;
+}
+
+.sec-header {
+  font-size: 2.5rem;
+  color: #d1d5db;
+  font-weight: 700;
+  letter-spacing: 2px;
+  gap: 10px;
+}
+
+.sec-subheader {
+  color: #bfd4f3;
+  font-size: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.countdown-timer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  max-width: 60rem;
+  margin: 0 auto 2rem;
+  width: 100%;
+}
+
+.countdown-box {
+  background-color: #1a2743;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  width: 160px;
+  height: 160px;
+}
+
+.countdown-value {
+  font-size: 3.125rem;
+  font-weight: 700;
+  color: #38bdf8;
+  margin-bottom: 0.5rem;
+}
+
+.countdown-label {
+  color: #bfd4f3;
+  font-size: 1rem;
+}
+
+.reg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.375rem;
+  font-size: 1.1rem;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  background-color: #38bdf8;
+  color: white;
+}
+
+.reg-btn:hover {
+  background-color: rgba(56, 189, 248, 0.2);
+  color: #38bdf8;
+}
+
+.view {
+  background-color: transparent;
+  color: var(--muted-foreground);
+  font-size: 1.3rem;
+  cursor: pointer;
+  border: none;
+  padding: 10px;
+}
+
+.view:hover {
+  color: var(--muted);
 }
 
 /* Quick link section */
@@ -243,11 +350,12 @@ nav button:hover {
   align-items: center;
   display: flex;
   flex-direction: column;
+  width: 30%;
 }
 
 .quick-logo p {
   font-size: 28px;
-  color: #bfd4f3;
+  color: var(--muted);
   font-weight: 300;
   margin-top: 10px;
 }
@@ -256,7 +364,15 @@ nav button:hover {
   font-size: 22px;
   letter-spacing: 1.5px;
   font-weight: bold;
-  color: var(--text);
+  color: var(--foreground);
+}
+
+.quick-links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  width: 50%;
 }
 
 .quick-links li {
@@ -305,7 +421,7 @@ p {
     display: block;
     left: -100%;
     top: 80px;
-    background-color: var(--dark);
+    background-color: var(--accent-foreground);
     text-align: center;
     width: 100%;
     height: 100vh;
@@ -324,7 +440,7 @@ p {
 
   nav ul li a:hover,
   nav ul li a.active {
-    color: #38bdf8;
+    color: var(--accent);
     text-decoration: underline;
     text-underline-offset: 5px;
     transition: all 0.3s ease;
@@ -364,8 +480,5 @@ p {
     margin-bottom: 4px;
   }
 
-  .quick ul {
-    display: flex;
-    flex-direction: column;
-  }
+  
 }
