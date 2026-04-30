@@ -12,7 +12,7 @@
 <body>
     <!-- Navigation Bar with Club Logo -->
     <header>
-        <nav class="flex-space">
+        <nav>
             <span><a href="#" class="logo-heading">SGIPC</a></span>
             <input type="checkbox" id="click">
             <label for="click" class="menu-btn"><i class="fas fa-bars"></i></label>
@@ -28,52 +28,49 @@
     </header>
 
     <!-- Hero Section -->
-    <section class="hero light-bg flex-center">
-        <div class="logo-wrapper">
-            <img src="images/sgipc.png" alt="" class="logo-image">
-            <img src="./images/codeforces.png" class="node cf">
-            <img src="./images/codechef.png" class="node cc">
-            <img src="./images/leetcode.png" class="node lc">
-            <img src="./images/atcoder.png" class="node ac">
-            <img src="./images/toph.png" class="node toph">
-            <img src="./images/hackerrank.png" class="node hr">
-            <img src="./images/cses.png" class="node cses">
-            <img src="./images/spoj.png" class="node spoj">
-            <img src="./images/lightoj.png" class="node lo">
-            <img src="./images/uva.png" class="node uva">
+    <section class="hero">
+        <img src="images/sgipc.png" class="bg-image">
+        <img src="./images/codeforces.png" class="node cf">
+        <img src="./images/codechef.png" class="node cc">
+        <img src="./images/leetcode.png" class="node lc">
+        <img src="./images/atcoder.png" class="node ac">
+        <img src="./images/toph.png" class="node toph">
+        <img src="./images/hackerrank.png" class="node hr">
+        <img src="./images/cses.png" class="node cses">
+        <img src="./images/spoj.png" class="node spoj">
+        <img src="./images/lightoj.png" class="node lo">
+        <img src="./images/uva.png" class="node uva">
 
-            <div class="overlay">
-                <div class="hero-content flex-center flex-col">
-                    <p class="sgipc">SGIPC</p>
-                    <p class="sgipc-sub">A strong community of Competitive Programming enthusiasts at KUET</p>
-                </div>
+        <div class="overlay">
+            <div class="hero-content">
+                <p class="sgipc">SGIPC</p>
+                <p class="sgipc-sub">A strong community of Competitive Programming enthusiasts at KUET</p>
             </div>
-
         </div>
     </section>
 
     <!-- Countdown for next contest -->
-    <section class="rest">
-        <div class="countdown flex-space flex-col">
-            <div class="sec-header flex-space"><i class="fas fa-clock" style="font-size: 1.5rem;"></i> Next Contest
+    <section class="countdown">
+        <div>
+            <div class="header flex-space"><i class="fas fa-clock" style="font-size: 1.5rem;"></i> Next Contest
             </div>
-            <div class="sec-subheader">SGIPC Monthly Contest #24</div>
-            <div class="countdown-timer">
-                <div class="countdown-box flex-col">
-                    <div class="countdown-value">00</div>
-                    <div class="countdown-label">Days</div>
+            <div class="subheader">SGIPC Monthly Contest #24</div>
+            <div class="timer">
+                <div class="box">
+                    <div class="value">00</div>
+                    <div class="label">Days</div>
                 </div>
-                <div class="countdown-box flex-col">
-                    <div class="countdown-value">00</div>
-                    <div class="countdown-label">Hours</div>
+                <div class="box">
+                    <div class="value">00</div>
+                    <div class="label">Hours</div>
                 </div>
-                <div class="countdown-box flex-col">
-                    <div class="countdown-value">00</div>
-                    <div class="countdown-label">Minutes</div>
+                <div class="box">
+                    <div class="value">00</div>
+                    <div class="label">Minutes</div>
                 </div>
-                <div class="countdown-box flex-col">
-                    <div class="countdown-value">00</div>
-                    <div class="countdown-label">Seconds</div>
+                <div class="box">
+                    <div class="value">00</div>
+                    <div class="label">Seconds</div>
                 </div>
             </div>
             <button class="reg-btn">Register Now <i class="fas fa-arrow-right"></i></button>
@@ -81,50 +78,50 @@
         </div>
     </section>
 
+    <section>
+        <div>
+
+        </div>
+    </section>
+
     <!-- Quick Links Section -->
     <section class="quick-section">
-        <div class="dark-bg">
-            <div class="divider"></div>
-            <div class="quick">
-                <div class="quick-logo">
-                    <img src="./images/sgipc.png" width="65px">
-                    <p>SGIPC</p>
-                </div>
-                <div class="quick-box">
-                    <ul class="quick-links">
-                        <li class="title">About us</li>
-                        <li><a href="#">Home</a></li>
-                        <li><a href="#">Community</a></li>
-                        <li><a href="#">About</a></li>
-                    </ul>
-                    <ul class="quick-links">
-                        <li class="title">Support</li>
-                        <li><a href="#">Contact</a></li>
-                        <li><a href="#">FAQs</a></li>
-                        <li><a href="#">Terms</a></li>
-                    </ul>
-                    <ul class="quick-links">
-                        <li class="title">Follow us</li>
-                        <li><a href="#">Email</a></li>
-                        <li><a href="#">Facebook</a></li>
-                        <li><a href="#">LinkedIn</a></li>
-                    </ul>
-                </div>
+        <div class="divider"></div>
+        <div class="quick">
+            <div class="quick-logo">
+                <img src="./images/sgipc.png" width="65px">
+                <p>SGIPC</p>
+            </div>
+            <div class="quick-box">
+                <ul>
+                    <li class="header">About us</li>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Community</a></li>
+                    <li><a href="#">About</a></li>
+                </ul>
+                <ul>
+                    <li class="header">Support</li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#">Terms</a></li>
+                </ul>
+                <ul>
+                    <li class="header">Follow us</li>
+                    <li><a href="#">Email</a></li>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                </ul>
             </div>
         </div>
     </section>
 
     <!-- footer section -->
     <footer>
-        <div class="footer dark-bg">
-            <div class="footer-content">
-                <p>© 2026 SGIPC. All rights reserved</p>
-                <ul>
-                    <li style="margin-right: 15px;"><a href="#">Privacy Policy</a></li>
-                    <li><a href="#">Terms of Service</a></li>
-                </ul>
-            </div>
-        </div>
+        <p>© 2026 SGIPC. All rights reserved</p>
+        <ul>
+            <li style="margin-right: 15px;"><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+        </ul>
     </footer>
 </body>
 
