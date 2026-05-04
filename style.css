@@ -23,6 +23,8 @@
   --card-bg: #1e293b;
   --card-foreground: #d1d5db;
 
+  --c-bg: #1a2743;
+
   --radius: 0.625rem;
 }
 
@@ -357,7 +359,7 @@ nav {
   .view {
     background-color: transparent;
     color: var(--accent);
-    font-size: 1.3rem;
+    font-size: 1.1rem;
     cursor: pointer;
     border: none;
     padding: 10px;
@@ -371,6 +373,99 @@ nav {
   }
 }
 
+/* Leaderboard section */
+.leaderboard {
+  & {
+    gap: 1.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background-color: var(--accent-foreground);
+    padding: 2rem 1rem;
+    margin: 0 auto;
+  }
+
+  .header {
+    font-size: 2.5rem;
+    color: var(--foreground);
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  .subheader {
+    color: #bfd4f3;
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .table-container {
+    width: 80%;
+    text-align: center;
+  }
+
+  .container {
+    border: 1px solid rgba(56, 189, 248, 0.7);
+    width: 100%;
+    text-align: left;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  thead {
+    background: var(--c-bg);
+  }
+
+  th {
+    padding: 14px;
+    text-align: left;
+    color: var(--primary-foreground);
+    font-weight: 400;
+    font-size: 18px;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.7);
+  }
+
+  tbody {
+    td {
+      padding: 16px 14px;
+      border-bottom: 1px solid #1e293b;
+      background-color: var(--background);
+      cursor: pointer;
+      font-size: 17px;
+    }
+
+    tr:hover td {
+      background-color: rgb(26, 39, 67, 0.1);
+    }
+
+    td:first-child {
+      font-size: 20px;
+      font-weight: bold;
+    }
+  }
+
+  .view {
+    margin-top: 20px;
+    background-color: transparent;
+    color: var(--muted);
+    font-size: 1.1rem;
+    cursor: pointer;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+  }
+
+  .view:hover {
+    color: var(--accent);
+    background-color: #1a2743;
+    border: 1px solid #38bdf8;
+  }
+
+  
+}
+
 /* Events Section */
 .events {
   & {
@@ -379,6 +474,8 @@ nav {
     justify-content: center;
     align-items: center;
     flex-direction: column;
+    padding: 2rem 1rem;
+    margin: 0 auto;
   }
 
   .header {
@@ -483,7 +580,7 @@ nav {
   .view {
     background-color: transparent;
     color: var(--accent);
-    font-size: 1.3rem;
+    font-size: 1.1rem;
     cursor: pointer;
     border: none;
     padding: 10px;
@@ -583,7 +680,7 @@ nav {
       font-size: 40px;
       letter-spacing: 1px;
       font-weight: 700;
-      background-color: r#1a2743;
+      background-color: #1a2743;
       width: 80px;
       height: 80px;
       border-radius: 50%;
