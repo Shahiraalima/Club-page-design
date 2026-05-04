@@ -376,14 +376,18 @@ nav {
 /* Leaderboard section */
 .leaderboard {
   & {
-    gap: 1.5rem;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
     background-color: var(--accent-foreground);
     padding: 2rem 1rem;
     margin: 0 auto;
+  }
+
+  > div {
+    text-align: center;
+    gap: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: column;
   }
 
   .header {
@@ -402,6 +406,8 @@ nav {
   .table-container {
     width: 80%;
     text-align: center;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   .container {
@@ -412,6 +418,7 @@ nav {
     border-spacing: 0;
     border-radius: 12px;
     overflow: hidden;
+    min-width: 400px;
   }
 
   thead {
@@ -469,13 +476,17 @@ nav {
 /* Events Section */
 .events {
   & {
-    gap: 1.5rem;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
     padding: 2rem 1rem;
     margin: 0 auto;
+  }
+
+  > div {
+    width: 100%; 
+    text-align: center;
+    gap: 1rem;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
   }
 
   .header {
@@ -601,6 +612,15 @@ nav {
     gap: 1.5rem;
     display: flex;
     justify-content: center;
+    align-items: center;
+    flex-direction: column;
+  }
+
+  > div {
+    text-align: center;
+    gap: 1rem;
+    display: flex;
+    justify-content: space-between;
     align-items: center;
     flex-direction: column;
   }
