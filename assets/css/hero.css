@@ -1,0 +1,125 @@
+
+
+.hero {
+  & {
+    height: 100vh;
+    text-align: center;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--primary);
+  }
+
+  img:first-of-type {
+    width: 400px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 1;
+    transform: translate(-50%, -50%);
+    opacity: 0.05;
+    pointer-events: none;
+  }
+
+  .node {
+    position: absolute;
+    width: 60px;
+    z-index: 4;
+    filter: grayscale(30%) brightness(15%);
+    animation: float 4s ease-in-out infinite;
+    transition: 0.3s;
+  }
+
+  .cf {
+    top: 20%;
+    left: 25%;
+    animation-delay: 0s;
+  }
+
+  .cc {
+    top: 75%;
+    left: 20%;
+    animation-delay: 0.8s;
+  }
+  .lc {
+    top: 25%;
+    right: 25%;
+    animation-delay: 1.5s;
+  }
+  .ac {
+    top: 75%;
+    right: 20%;
+    animation-delay: 2.2s;
+    width: 80px;
+  }
+  .hr {
+    top: 50%;
+    left: 10%;
+    animation-delay: 1.8s;
+  }
+  .spoj {
+    top: 80%;
+    animation-delay: 0.5s;
+  }
+  .toph {
+    width: 80px;
+    top: 15%;
+    left: 10%;
+  }
+  .lo {
+    top: 15%;
+    right: 50%;
+  }
+  .cses {
+    top: 20%;
+    right: 5%;
+  }
+  .uva {
+    top: 50%;
+    right: 10%;
+  }
+
+  .overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+
+    /* Hero content */
+    > div {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      color: var(--primary-foreground);
+      z-index: 5;
+      margin-left: 5px;
+      position: relative;
+      top: 38%;
+    }
+  }
+
+  .sgipc {
+    font-size: 6rem;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin: 0;
+    color: var(--foreground);
+  }
+
+  .sgipc-sub {
+    color: var(--muted);
+    margin-top: 55px;
+    font-size: 20px;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}

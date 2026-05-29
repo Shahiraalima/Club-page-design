@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SGIPC</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/css/main.css">
     <script src="https://kit.fontawesome.com/51da783424.js" crossorigin="anonymous"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
 </head>
@@ -18,12 +18,14 @@
             <input type="checkbox" id="click">
             <label for="click" class="menu-btn"><i class="fas fa-bars"></i></label>
             <ul>
-                <li><a href="#hero" class="nav-link">Home</a></li>
+                <li><a href="#hero" class="nav-link active" >Home</a></li>
                 <li><a href="#countdown" class="nav-link">Contests</a></li>
                 <li><a href="#leaderboard" class="nav-link">Leaderboard</a></li>
                 <li><a href="#events" class="nav-link">Events</a></li>
                 <li><a href="#blogs" class="nav-link">Blogs</a></li>
                 <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#" class="nav-link" onclick="openModal('login'); return false;">Login</a></li>
+                <li><a href="#" class="nav-link" onclick="openModal('register'); return false;">Register</a></li>
             </ul>
             <!-- <Button class="join">Join</Button> -->
         </nav>
@@ -336,7 +338,7 @@
                 </ul>
                 <ul>
                     <li class="header">Support</li>
-                    <li><a href="#">Contact</a></li>
+                    <li><a href="javascript:void(0)" onclick="openModal('contact'); return false;">Contact</a></li>
                     <li><a href="#">FAQs</a></li>
                     <li><a href="#">Terms</a></li>
                 </ul>
@@ -359,9 +361,92 @@
         </ul>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
 
-    <script src="script.js"></script>
+
+
+    <!-- Modal Backdrop -->
+    <div id="modalBackdrop" class="modal-backdrop"></div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('login')">&times;</button>
+            <h2>Login</h2>
+            <form onsubmit="handleLoginSubmit(event)">
+                <div>
+                    <label>Email</label>
+                    <input type="email" placeholder="Enter your email" required>
+                </div>
+                <div>
+                    <label>Password</label>
+                    <input type="password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="submit-btn">Login</button>
+            </form>
+            <p class="modal-footer">Don't have an account? <a href="javascript:void(0)" onclick="switchModal('register'); return false;">Register</a></p>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('register')">&times;</button>
+            <h2>Create Your Account</h2>
+            <form onsubmit="handleRegisterSubmit(event)">
+                <div>
+                    <label>Username</label>
+                    <input type="text" placeholder="Enter your username" required>
+                </div>
+                <div>
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Enter your full name" required>
+                </div>
+                <div>
+                    <label>Email</label>
+                    <input type="email" placeholder="Enter your email" required>
+                </div>
+                <div>
+                    <label>Password</label>
+                    <input type="password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="submit-btn">Register</button>
+            </form>
+            <p class="modal-footer">Already have an account? <a href="javascript:void(0)" onclick="switchModal('login'); return false;">Login</a></p>
+        </div>
+    </div>
+
+    <!-- Contact Modal -->
+    <div id="contactModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('contact')">&times;</button>
+            <h2>Contact Us</h2>
+            <form onsubmit="handleContactSubmit(event)">
+                <div>
+                    <label>Name</label>
+                    <input type="text" placeholder="Enter your name" required>
+                </div>
+                <div>
+                    <label>Email</label>
+                    <input type="email" placeholder="Enter your email" required>
+                </div>
+                <div>
+                    <label>Subject</label>
+                    <input type="text" placeholder="Enter subject" required>
+                </div>
+                <div>
+                    <label>Message</label>
+                    <textarea placeholder="Enter your message" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    <script>
+        <?php echo file_get_contents('assets/js/script.js'); ?>
+    </script>
 </body>
 
 </html>

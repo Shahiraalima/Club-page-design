@@ -1,0 +1,91 @@
+
+nav {
+  & {
+    height: 80px;
+    padding: 0px 60px 0px 80px;
+    position: fixed;
+    z-index: 1000;
+    width: 100%;
+    background-color: var(--primary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo-heading {
+    text-decoration: none;
+    color: var(--foreground);
+    font-size: 33px;
+    font-weight: 600;
+  }
+
+  .menu-btn i {
+    color: var(--foreground);
+    font-size: 22px;
+    cursor: pointer;
+    display: none;
+  }
+
+  li {
+    margin: 0 5px;
+    font-size: 17px;
+    font-weight: 300;
+    letter-spacing: 1px;
+  }
+
+  a {
+    text-decoration: none;
+    color: var(--primary-foreground);
+    padding: 5px;
+  }
+
+  a:hover,
+  a.active,
+  button:hover {
+    color: var(--accent);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+
+  #click {
+    display: none;
+  }
+
+  @media (max-width: 940px) {
+    .menu-btn i {
+      display: block;
+    }
+
+    ul {
+      position: fixed;
+      display: block;
+      left: -100%;
+      top: 80px;
+      background-color: var(--primary);
+      text-align: center;
+      width: 100%;
+      height: 100vh;
+      transition: all 0.3s ease;
+    }
+
+    li {
+      display: block;
+      font-size: 25px;
+      margin: 40px 0;
+    }
+
+    a {
+      color: white;
+    }
+
+    #click:checked ~ ul {
+      left: 0%;
+    }
+
+    #click:checked ~ .menu-btn i:before {
+      content: "\f00d";
+    }
+  }
+}

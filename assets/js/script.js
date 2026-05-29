@@ -1,0 +1,161 @@
+document.addEventListener("DOMContentLoaded", function () {
+  new Swiper(".swiper", {
+    direction: "horizontal",
+    loop: false,
+    speed: 800,
+
+    spaceBetween: 40,
+
+    watchOverflow: false,
+    slidesOffsetBefore: 60,
+    slidesOffsetAfter: 60,
+
+    freeMode: true,
+    mousewheel: {
+      forceToAxis: true,
+      releaseOnEdges: true,
+    },
+
+    breakpoints: {
+      320: { slidesPerView: 1 },
+      640: { slidesPerView: 2 },
+      1024: { slidesPerView: 3 },
+    },
+
+    pagination: {
+      el: ".swiper-pagination",
+      clickable: true,
+    },
+
+    navigation: {
+      nextEl: ".swiper-button-next",
+      prevEl: ".swiper-button-prev",
+    },
+  });
+});
+
+const sections = document.querySelectorAll("section");
+const navLinks = document.querySelectorAll(".nav-link");
+
+window.addEventListener("scroll", () => {
+  let current = "";
+
+  sections.forEach(section => {
+    const sectionTop = section.offsetTop - 200;
+    const sectionHeight = section.clientHeight;
+
+    if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+      current = section.getAttribute("class");
+    }
+  });
+
+  navLinks.forEach(link => {
+    link.classList.remove("active");
+    if (link.getAttribute("href") === "#" + current) {
+      link.classList.add("active");
+    }
+  });
+});
+
+/* Modal Functions */
+function openModal(modalName) {
+  const modal = document.getElementById(modalName + 'Modal');
+  const backdrop = document.getElementById('modalBackdrop');
+  
+  if (modal) {
+    modal.classList.add('active');
+    backdrop.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    
+    const menuCheckbox = document.getElementById('click');
+    if (menuCheckbox) {
+      menuCheckbox.checked = false;
+    }
+  }
+}
+
+function closeModal(modalName) {
+  const modal = document.getElementById(modalName + 'Modal');
+  const backdrop = document.getElementById('modalBackdrop');
+  
+  if (modal) {
+    modal.classList.remove('active');
+    backdrop.classList.remove('active');
+    document.body.style.overflow = 'auto';
+    resetModalForm(modal);
+  }
+}
+
+function switchModal(newModalName) {
+  const currentModals = document.querySelectorAll('.modal.active');
+  const backdrop = document.getElementById('modalBackdrop');
+  
+  currentModals.forEach(modal => {
+    const modalId = modal.id.replace('Modal', '');
+    closeModal(modalId);
+  });
+  
+  setTimeout(() => {
+    openModal(newModalName);
+  }, 100);
+}
+
+function resetModalForm(modal) {
+  const form = modal.querySelector('form');
+  if (form) {
+    form.reset();
+  }
+}
+
+function handleLoginSubmit(event) {
+  event.preventDefault();
+  console.log('Login submitted');
+  closeModal('login');
+}
+
+function handleRegisterSubmit(event) {
+  event.preventDefault();
+  console.log('Register submitted');
+  closeModal('register');
+}
+
+function handleContactSubmit(event) {
+  event.preventDefault();
+  console.log('Contact submitted');
+  closeModal('contact');
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  const backdrop = document.getElementById('modalBackdrop');
+  const modals = document.querySelectorAll('.modal');
+  
+  if (backdrop) {
+    backdrop.addEventListener('click', function() {
+      const activeModals = document.querySelectorAll('.modal.active');
+      activeModals.forEach(modal => {
+        const modalId = modal.id.replace('Modal', '');
+        closeModal(modalId);
+      });
+    });
+  }
+  
+  modals.forEach(modal => {
+    const modalContent = modal.querySelector('.modal-content');
+    if (modalContent) {
+      modalContent.addEventListener('click', function(event) {
+        event.stopPropagation();
+      });
+    }
+  });
+  
+  // Close modal with Escape key
+  document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+      const activeModals = document.querySelectorAll('.modal.active');
+      activeModals.forEach(modal => {
+        const modalId = modal.id.replace('Modal', '');
+        closeModal(modalId);
+      });
+    }
+  });
+});
