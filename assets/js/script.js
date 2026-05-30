@@ -141,3 +141,27 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   });
 });
+
+
+// Profile dropdown toggle
+document.addEventListener('click', function (e) {
+  const profileBtn = document.getElementById('profileBtn');
+  const dropdown = document.getElementById('profileDropdown');
+  if (!profileBtn || !dropdown) return;
+
+  // click on profile button toggles dropdown
+  if (profileBtn.contains(e.target)) {
+    profileBtn.classList.toggle('open');
+    const isOpen = profileBtn.classList.contains('open');
+    dropdown.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+    return;
+  }
+
+  // click outside closes dropdown
+  if (!profileBtn.contains(e.target)) {
+    if (profileBtn.classList.contains('open')) {
+      profileBtn.classList.remove('open');
+      dropdown.setAttribute('aria-hidden', 'true');
+    }
+  }
+});

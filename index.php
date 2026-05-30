@@ -1,3 +1,12 @@
+<?php
+session_start();
+include 'config/database.php';
+
+$is_logged_in = isset($_SESSION['user_id']);
+$username = $is_logged_in ? $_SESSION['username'] : '';
+?>
+
+
 <!doctype html>
 <html lang="en">
 
@@ -12,24 +21,7 @@
 
 <body>
     <!-- Navigation Bar with Club Logo -->
-    <header>
-        <nav>
-            <span><a href="#" class="logo-heading">SGIPC</a></span>
-            <input type="checkbox" id="click">
-            <label for="click" class="menu-btn"><i class="fas fa-bars"></i></label>
-            <ul>
-                <li><a href="#hero" class="nav-link active">Home</a></li>
-                <li><a href="#countdown" class="nav-link">Contests</a></li>
-                <li><a href="#leaderboard" class="nav-link">Leaderboard</a></li>
-                <li><a href="#events" class="nav-link">Events</a></li>
-                <li><a href="#blogs" class="nav-link">Blogs</a></li>
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#" class="nav-link" onclick="openModal('login'); return false;">Login</a></li>
-                <li><a href="#" class="nav-link" onclick="openModal('register'); return false;">Register</a></li>
-            </ul>
-            <!-- <Button class="join">Join</Button> -->
-        </nav>
-    </header>
+    <?php include 'nav.php'; ?>
 
     <!-- Hero Section -->
     <section class="hero">

@@ -1,0 +1,61 @@
+<header>
+  <nav>
+    <span><a href="#" class="logo-heading">SGIPC</a></span>
+
+    <div class="nav-right">
+
+      <input type="checkbox" id="click">
+
+      <label for="click" class="menu-btn"><i class="fas fa-bars"></i></label>
+
+      <ul>
+        <li><a href="#hero" class="nav-link active">Home</a></li>
+
+        <li><a href="#countdown" class="nav-link">Contests</a></li>
+
+        <li><a href="#leaderboard" class="nav-link">Leaderboard</a></li>
+
+        <li><a href="#events" class="nav-link">Events</a></li>
+
+        <li><a href="#blogs" class="nav-link">Blogs</a></li>
+
+        <li><a href="#about" class="nav-link">About</a></li>
+
+        <?php if (!isset($_SESSION['user_id'])): ?>
+
+          <li><a href="#" class="nav-link" onclick="openModal('login'); return false;">Login</a></li>
+
+          <li><a href="#" class="nav-link" onclick="openModal('register'); return false;">Register</a></li>
+
+        <?php endif; ?>
+
+      </ul>
+
+      <?php if (isset($_SESSION['user_id'])): ?>
+
+        <div class="profile">
+
+          <div class="profile-btn" id="profileBtn">
+
+            <span><i class="far fa-user"></i></span>
+
+            <span class="username"><?php echo htmlspecialchars($_SESSION['username']); ?></span>
+
+            <div class="profile-dropdown" id="profileDropdown">
+
+              <a href="profile.php">Profile</a>
+              <a href="logout.php">Logout</a>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      <?php endif; ?>
+
+    </div>
+
+  </nav>
+
+</header>
