@@ -34,6 +34,7 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 
+
 const sections = document.querySelectorAll("section");
 const navLinks = document.querySelectorAll(".nav-link");
 
@@ -41,7 +42,7 @@ window.addEventListener("scroll", () => {
   let current = "";
 
   sections.forEach(section => {
-    const sectionTop = section.offsetTop - 200;
+    const sectionTop = section.offsetTop - 300;
     const sectionHeight = section.clientHeight;
 
     if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
@@ -51,11 +52,22 @@ window.addEventListener("scroll", () => {
 
   navLinks.forEach(link => {
     link.classList.remove("active");
-    if (link.getAttribute("href") === "#" + current) {
+    if (link.getAttribute("name") === current) {
       link.classList.add("active");
     }
   });
 });
+
+document.addEventListener('DOMContentLoaded', function () {
+  const navLinksClick = document.querySelectorAll('a.nav-link');
+  navLinksClick.forEach(function (link) {
+    link.addEventListener('click', function () {
+      navLinksClick.forEach(l => l.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+});
+
 
 /* Modal Functions */
 function openModal(modalName) {

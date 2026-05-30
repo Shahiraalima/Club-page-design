@@ -4,6 +4,16 @@ include 'config/database.php';
 
 $is_logged_in = isset($_SESSION['user_id']);
 $username = $is_logged_in ? $_SESSION['username'] : '';
+
+$fetchQuery = "
+    SELECT lb.*, u.username
+    FROM leaderboard lb
+    LEFT JOIN users u USING(user_id)
+    ORDER BY lb.rank ASC
+    LIMIT 10";
+
+$table = mysqli_query($connection, $fetchQuery);
+
 ?>
 
 
@@ -78,6 +88,7 @@ $username = $is_logged_in ? $_SESSION['username'] : '';
         <div>
             <div class="header">Club Leaderboard</div>
             <div class="subheader">Members’ Performance Based on Practice Activity</div>
+
             <div class="table-container">
                 <table class="container">
                     <thead>
@@ -91,25 +102,37 @@ $username = $is_logged_in ? $_SESSION['username'] : '';
                     </thead>
 
                     <tbody>
-                        <tr>
-                            <td>1</td>
-                            <td>Shahira alima</td>
-                            <td>a.ruby</td>
-                            <td>1216</td>
-                            <td>345</td>
-                        </tr>
 
-                        <tr>
-                            <td>1</td>
-                            <td>Shahira alima</td>
-                            <td>a.ruby</td>
-                            <td>1216</td>
-                            <td>345</td>
-                        </tr>
+                        <?php if (mysqli_num_rows($table) > 0): ?>
+
+                            <?php while ($row = mysqli_fetch_assoc($table)): ?>
+
+                                <tr>
+                                    <td><?php echo $row['rank']; ?></td>
+                                    <td><?php echo htmlspecialchars($row['username']); ?></td>
+                                    <td><?php echo htmlspecialchars($row['handle']); ?></td>
+                                    <td><?php echo $row['rating']; ?></td>
+                                    <td><?php echo $row['solved']; ?></td>
+                                </tr>
+
+                            <?php endwhile; ?>
+
+                        <?php else: ?>
+
+                            <tr>
+                                <td colspan="5">
+                                    No users found.
+                                </td>
+                            </tr>
+
+                        <?php endif; ?>
+
                     </tbody>
                 </table>
             </div>
-            <button class="view">View Full Leaderboard <i class="fas fa-arrow-right"></i></button>
+
+            <form action="lb.php"> <button class="view">View Full Leaderboard <i class="fas fa-arrow-right"></i></button></form>
+
         </div>
     </section>
 
@@ -330,7 +353,7 @@ $username = $is_logged_in ? $_SESSION['username'] : '';
                 </ul>
                 <ul>
                     <li class="header">Support</li>
-                    <li><a href="javascript:void(0)" onclick="openModal('contact'); return false;">Contact</a></li>
+                    <li><a href="#" onclick="openModal('contact'); return false;">Contact</a></li>
                     <li><a href="#">FAQs</a></li>
                     <li><a href="#">Terms</a></li>
                 </ul>
@@ -353,83 +376,7 @@ $username = $is_logged_in ? $_SESSION['username'] : '';
         </ul>
     </footer>
 
-    <!-- Modal Backdrop -->
-    <div id="modalBackdrop" class="modal-backdrop"></div>
-
-    <!-- Login Modal -->
-    <div id="loginModal" class="modal">
-        <div class="modal-content">
-            <button class="close-btn" onclick="closeModal('login')">&times;</button>
-            <h2>Login</h2>
-            <form action="login.php" method="POST">
-                <div>
-                    <label>Email</label>
-                    <input type="email" placeholder="Enter your email" name="email" required>
-                </div>
-                <div>
-                    <label>Password</label>
-                    <input type="password" placeholder="Enter your password" name="password" required>
-                </div>
-                <button type="submit" class="submit-btn">Login</button>
-            </form>
-            <p class="modal-footer">Don't have an account? <a href="#" onclick="switchModal('register'); return false;">Register</a></p>
-        </div>
-    </div>
-
-    <!-- Register Modal -->
-    <div id="registerModal" class="modal">
-        <div class="modal-content">
-            <button class="close-btn" onclick="closeModal('register')">&times;</button>
-            <h2>Create Your Account</h2>
-            <form action="register.php" method="POST">
-                <div>
-                    <label>Username</label>
-                    <input type="text" name="username" placeholder="Enter your username" value="<?php echo htmlspecialchars($_POST['username'] ?? ''); ?>" required>
-                </div>
-                <div>
-                    <label>Full Name</label>
-                    <input type="text" name="fullname" placeholder="Enter your full name" value="<?php echo htmlspecialchars($_POST['fullname'] ?? ''); ?>">
-                </div>
-                <div>
-                    <label>Email</label>
-                    <input type="email" name="email" placeholder="Enter your email" value="<?php echo htmlspecialchars($_POST['email'] ?? ''); ?>" required>
-                </div>
-                <div>
-                    <label>Password</label>
-                    <input type="password" name="password" placeholder="Enter your password" required>
-                </div>
-                <button type="submit" name="register-btn" class="submit-btn">Register</button>
-            </form>
-            <p class="modal-footer">Already have an account? <a href="#" onclick="switchModal('login'); return false;">Login</a></p>
-        </div>
-    </div>
-
-    <!-- Contact Modal -->
-    <div id="contactModal" class="modal">
-        <div class="modal-content">
-            <button class="close-btn" onclick="closeModal('contact')">&times;</button>
-            <h2>Contact Us</h2>
-            <form action="contact.php" method="POST">
-                <div>
-                    <label>Name</label>
-                    <input type="text" placeholder="Enter your name" name="name" required>
-                </div>
-                <div>
-                    <label>Email</label>
-                    <input type="email" placeholder="Enter your email" name="email" required>
-                </div>
-                <div>
-                    <label>Subject</label>
-                    <input type="text" placeholder="Enter subject" name="subject" required>
-                </div>
-                <div>
-                    <label>Message</label>
-                    <textarea placeholder="Enter your message" rows="4" name="message" required></textarea>
-                </div>
-                <button type="submit" class="submit-btn">Send Message</button>
-            </form>
-        </div>
-    </div>
+    <?php include 'modal.php'; ?>
 
     <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
     <script>

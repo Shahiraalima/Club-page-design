@@ -23,7 +23,6 @@ CREATE TABLE admins (
 
 CREATE TABLE leaderboard (
   l_id INT AUTO_INCREMENT PRIMARY KEY,
-  rank INT NOT NULL,
   user_id INT,
   handle VARCHAR(250) NOT NULL,
   rating INT DEFAULT 0,
