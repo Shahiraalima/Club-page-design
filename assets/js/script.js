@@ -107,24 +107,6 @@ function resetModalForm(modal) {
   }
 }
 
-function handleLoginSubmit(event) {
-  event.preventDefault();
-  console.log('Login submitted');
-  closeModal('login');
-}
-
-function handleRegisterSubmit(event) {
-  event.preventDefault();
-  console.log('Register submitted');
-  closeModal('register');
-}
-
-function handleContactSubmit(event) {
-  event.preventDefault();
-  console.log('Contact submitted');
-  closeModal('contact');
-}
-
 document.addEventListener('DOMContentLoaded', function() {
   const backdrop = document.getElementById('modalBackdrop');
   const modals = document.querySelectorAll('.modal');
