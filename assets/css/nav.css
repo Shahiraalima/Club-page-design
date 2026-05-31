@@ -143,6 +143,18 @@ nav {
   text-decoration: none;
 }
 
+.dropdown-divider {
+  height: 1px;
+  margin: 8px 0;
+  background-color: #e0e0e0;
+  border: none;
+}
+
+.profile-dropdown a i {
+  margin-right: 8px;
+  width: 16px;
+}
+
 .profile-btn.open .profile-dropdown {
   display: block;
 }

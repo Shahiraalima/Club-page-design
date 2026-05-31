@@ -12,15 +12,15 @@
       <ul>
         <li><a href="index.php" name="hero" class="nav-link <?php echo ($currentPage === 'index.php') ? 'active' : '' ?>">Home</a></li>
 
-        <li><a href="#countdown" name="countdown" class="nav-link <?php echo ($currentPage === 'index.php' && (isset($_GET['section']) && $_GET['section']==='countdown')) ? 'active' : '' ?>">Contests</a></li>
+        <li><a href="#countdown" name="countdown" class="nav-link <?php echo ($currentPage === 'index.php' && (isset($_GET['section']) && $_GET['section'] === 'countdown')) ? 'active' : '' ?>">Contests</a></li>
 
         <li><a href="lb.php" name="leaderboard" class="nav-link <?php echo ($currentPage === 'lb.php' || $currentPage === 'leaderboard.php') ? 'active' : '' ?>">Leaderboard</a></li>
 
-        <li><a href="#events" name="events" class="nav-link <?php echo ($currentPage === 'index.php' && (isset($_GET['section']) && $_GET['section']==='events')) ? 'active' : '' ?>">Events</a></li>
+        <li><a href="#events" name="events" class="nav-link <?php echo ($currentPage === 'index.php' && (isset($_GET['section']) && $_GET['section'] === 'events')) ? 'active' : '' ?>">Events</a></li>
 
-        <li><a href="#blogs" name="blogs" class="nav-link <?php echo ($currentPage === 'index.php' && (isset($_GET['section']) && $_GET['section']==='blogs')) ? 'active' : '' ?>">Blogs</a></li>
+        <li><a href="#blogs" name="blogs" class="nav-link <?php echo ($currentPage === 'index.php' && (isset($_GET['section']) && $_GET['section'] === 'blogs')) ? 'active' : '' ?>">Blogs</a></li>
 
-        <li><a href="#about" name="about" class="nav-link <?php echo ($currentPage === 'index.php' && (isset($_GET['section']) && $_GET['section']==='about')) ? 'active' : '' ?>">About</a></li>
+        <li><a href="#about" name="about" class="nav-link <?php echo ($currentPage === 'index.php' && (isset($_GET['section']) && $_GET['section'] === 'about')) ? 'active' : '' ?>">About</a></li>
 
         <?php if (!isset($_SESSION['user_id'])): ?>
 
@@ -45,6 +45,13 @@
             <div class="profile-dropdown" id="profileDropdown">
 
               <a href="profile.php">Profile</a>
+
+              <?php
+              if ($_SESSION['role'] === 'Admin'):
+              ?>
+                <a href="admin_dashboard.php"> Admin Dashboard</a>
+              <?php endif; ?>
+
               <a href="logout.php">Logout</a>
 
             </div>

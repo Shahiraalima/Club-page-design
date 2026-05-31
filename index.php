@@ -5,12 +5,7 @@ include 'config/database.php';
 $is_logged_in = isset($_SESSION['user_id']);
 $username = $is_logged_in ? $_SESSION['username'] : '';
 
-$fetchQuery = "
-    SELECT lb.*, u.username
-    FROM leaderboard lb
-    LEFT JOIN users u USING(user_id)
-    ORDER BY lb.rank ASC
-    LIMIT 10";
+$fetchQuery = "SELECT lb.*, u.username, @rank := @rank + 1 AS rank FROM leaderboard lb LEFT JOIN users u USING(user_id) CROSS JOIN (SELECT @rank := 0) r ORDER BY rank ASC LIMIT 10";
 
 $table = mysqli_query($connection, $fetchQuery);
 
