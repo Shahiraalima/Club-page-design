@@ -46,7 +46,6 @@ $stats['leaderboard_entries'] = $row['count'];
     <title>Admin Dashboard - SGIPC</title>
 
     <link rel="stylesheet" href="assets/css/main.css">
-    <!-- <link rel="stylesheet" href="assets/css/admin.css"> -->
     <script src="https://kit.fontawesome.com/51da783424.js" crossorigin="anonymous"></script>
 </head>
 
@@ -55,7 +54,7 @@ $stats['leaderboard_entries'] = $row['count'];
 
     <main class="admin-container">
         <div class="admin-header">
-            <h2><i class="fas fa-chart-line"></i> Admin Dashboard</h2>
+            <a href="admin_dashboard.php" style="text-decoration: none;"><h2><i class="fas fa-chart-line"></i> Admin Dashboard</h2></a>
             <p>Welcome back, <?php echo htmlspecialchars($_SESSION['username']); ?>!</p>
         </div>
 
@@ -73,7 +72,7 @@ $stats['leaderboard_entries'] = $row['count'];
                     <span class="stat-number"><?php echo $stats['total_users']; ?></span>
                 </div>
                 <div>
-                    <a href="admin/users.php" class="stat-link">Manage Users<i class="fa-solid fa-angle-right"></i></a>
+                    <a href="users.php?tab=all" class="stat-link">Manage Users<i class="fa-solid fa-angle-right"></i></a>
                 </div>
             </div>
 
@@ -88,7 +87,7 @@ $stats['leaderboard_entries'] = $row['count'];
                     <span class="stat-number"><?php echo $stats['pending_approvals']; ?></span>
                 </div>
                 <div>
-                    <a href="admin/users.php?tab=pending" class="stat-link">Review<i class="fa-solid fa-angle-right"></i></a>
+                    <a href="users.php?tab=pending" class="stat-link">Review<i class="fa-solid fa-angle-right"></i></a>
                 </div>
 
             </div>

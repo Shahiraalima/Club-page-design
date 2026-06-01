@@ -86,6 +86,13 @@ function openModal(modalName) {
   }
 }
 
+function openEditModal(userId, role) {
+    document.getElementById("editUserId").value = userId;
+    document.getElementById("editRole").value = role;
+
+    openModal('edit');
+}
+
 function closeModal(modalName) {
   const modal = document.getElementById(modalName + 'Modal');
   const backdrop = document.getElementById('modalBackdrop');
@@ -177,3 +184,5 @@ document.addEventListener('click', function (e) {
     }
   }
 });
+
+

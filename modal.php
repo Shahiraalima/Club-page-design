@@ -90,24 +90,49 @@
       <div class="input-group">
         <label>Handle (Add your competitive programming handle)</label>
         <input type="text" name="handle"
-               placeholder="e.g. code_name"
-               required>
+          placeholder="e.g. code_name"
+          required>
       </div>
 
       <div class="input-group">
         <label>Rating </label>
         <input type="number" name="rating"
-               min="0"
-               step="1"
-               placeholder="e.g. 1500">
+          min="0"
+          step="1"
+          placeholder="e.g. 1500">
       </div>
 
       <input type="hidden" name="user_id"
-             value="<?php echo $_SESSION['user_id'] ?? ''; ?>">
+        value="<?php echo $_SESSION['user_id'] ?? ''; ?>">
 
       <button type="submit" name="join-submit" class="submit-btn">
-        Join 
+        Join
       </button>
+
+    </form>
+  </div>
+</div>
+
+
+<div id="editModal" class="modal">
+  <div class="modal-content">
+
+    <button class="close-btn" onclick="closeModal('edit')">&times;</button>
+
+    <h2>Edit User</h2>
+
+    <form method="POST" class="modal-form">
+      <input type="hidden" name="user_id" id="editUserId">
+
+      <div class="input-group">
+        <label>Change Role</label>
+        <select name="role" id="editRole" required>
+          <option value="Member">Member</option>
+          <option value="Admin">Admin</option>
+        </select>
+      </div>
+
+      <button type="submit" name="change_role" class="submit-btn">Update Role</button>
 
     </form>
   </div>
