@@ -12,7 +12,7 @@
       <ul>
         <li><a href="index.php" name="hero" class="nav-link <?php echo ($currentPage === 'index.php') ? 'active' : '' ?>">Home</a></li>
 
-        <li><a href="#countdown" name="countdown" class="nav-link <?php echo ($currentPage === 'index.php' && (isset($_GET['section']) && $_GET['section'] === 'countdown')) ? 'active' : '' ?>">Contests</a></li>
+        <li><a href="contests.php" name="countdown" class="nav-link <?php echo ($currentPage === 'index.php' && (isset($_GET['section']) && $_GET['section'] === 'countdown')) ? 'active' : '' ?>">Contests</a></li>
 
         <li><a href="lb.php" name="leaderboard" class="nav-link <?php echo ($currentPage === 'lb.php' || $currentPage === 'leaderboard.php') ? 'active' : '' ?>">Leaderboard</a></li>
 

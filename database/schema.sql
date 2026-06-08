@@ -42,6 +42,16 @@ CREATE TABLE contests (
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
+CREATE TABLE contest_reg (
+    reg_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    contest_id INT NOT NULL,
+    registered_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE KEY unique_user_contest (user_id, contest_id), 
+    FOREIGN KEY (contest_id) REFERENCES contests(contest_id) ON DELETE CASCADE,
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
 CREATE TABLE events (
   event_id INT AUTO_INCREMENT PRIMARY KEY,
   title VARCHAR(255) NOT NULL,

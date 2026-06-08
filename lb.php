@@ -1,40 +1,6 @@
 <?php
 session_start();
-include 'config/database.php';
-
-$search = trim($_GET['search'] ?? '');
-
-$page = max(1, (int)($_GET['page'] ?? 1));
-$perPage = 10;
-$offset = ($page - 1) * $perPage;
-
-$sql_where = '';
-
-if ($search !== '') {
-  $searchEscaped = mysqli_real_escape_string($connection, $search);
-
-  $sql_where = "
-        WHERE u.username LIKE '%$searchEscaped%'
-        OR lb.handle LIKE '%$searchEscaped%'
-    ";
-}
-
-$fetchQuery = "SELECT lb.*, u.username, @rank := @rank + 1 AS rank FROM leaderboard lb LEFT JOIN users u USING(user_id) CROSS JOIN (SELECT @rank := 0) r $sql_where ORDER BY lb.rank ASC LIMIT $perPage OFFSET $offset";
-
-$table = mysqli_query($connection, $fetchQuery);
-
-$countQuery = "
-    SELECT COUNT(*) AS total
-    FROM leaderboard lb
-    LEFT JOIN users u USING(user_id)
-    $sql_where
-";
-
-$totalResult = mysqli_query($connection, $countQuery);
-$totalRow = mysqli_fetch_assoc($totalResult);
-$total = (int)$totalRow['total'];
-
-$totalPages = ceil($total / $perPage);
+include 'queries.php';
 ?>
 
 

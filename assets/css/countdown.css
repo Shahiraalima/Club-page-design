@@ -84,9 +84,23 @@
     color: white;
   }
 
-  .reg-btn:hover {
+  .reg-btn:hover:not(:disabled) {
     background-color: rgba(56, 189, 248, 0.2);
     color: #38bdf8;
+  }
+
+  .reg-btn:disabled,
+  .reg-btn.registered {
+    background-color: #10b981;
+    color: white;
+    cursor: not-allowed;
+    opacity: 0.8;
+  }
+
+  .reg-btn:disabled:hover,
+  .reg-btn.registered:hover {
+    background-color: #10b981;
+    color: white;
   }
 
   .view {

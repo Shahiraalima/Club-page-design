@@ -9,6 +9,30 @@ $fetchQuery = "SELECT lb.*, u.username, @rank := @rank + 1 AS rank FROM leaderbo
 
 $table = mysqli_query($connection, $fetchQuery);
 
+$nextContestQuery = "SELECT * FROM contests WHERE start_at > NOW() ORDER BY start_at ASC LIMIT 1";
+$nextContestResult = mysqli_query($connection, $nextContestQuery);
+$nextContest = mysqli_fetch_assoc($nextContestResult);
+
+$isRegisteredForNext = false;
+if ($is_logged_in && $nextContest) {
+  $checkRegQuery = "SELECT * FROM contest_reg WHERE user_id = ? AND contest_id = ?";
+  $stmt = $connection->prepare($checkRegQuery);
+  $stmt->bind_param("ii", $_SESSION['user_id'], $nextContest['contest_id']);
+  $stmt->execute();
+  $isRegisteredForNext = $stmt->get_result()->num_rows > 0;
+  $stmt->close();
+}
+
+if (isset($_POST['register_next_contest']) && $is_logged_in && $nextContest) {
+  $userId = $_SESSION['user_id'];
+  $contestId = $nextContest['contest_id'];
+  $regQuery = "INSERT IGNORE INTO contest_reg (user_id, contest_id) VALUES (?, ?)";
+  $stmt = $connection->prepare($regQuery);
+  $stmt->bind_param("ii", $userId, $contestId);
+  $stmt->execute();
+  $stmt->close();
+  $isRegisteredForNext = true;
+}
 ?>
 
 
@@ -54,27 +78,45 @@ $table = mysqli_query($connection, $fetchQuery);
     <section class="countdown">
         <div>
             <div class="header"><i class="fas fa-clock" style="font-size: 1.5rem;"></i> Next Contest </div>
-            <div class="subheader">SGIPC Monthly Contest #24</div>
-            <div class="timer">
-                <div class="box">
-                    <div class="value">00</div>
-                    <div class="label">Days</div>
+            
+            <?php if ($nextContest): ?>
+                <div class="subheader"><?php echo htmlspecialchars($nextContest['title']); ?></div>
+                <div class="timer" id="countdown" data-contest-time="<?php echo strtotime($nextContest['start_at']) * 1000; ?>">
+                    <div class="box">
+                        <div class="value" id="days">00</div>
+                        <div class="label">Days</div>
+                    </div>
+                    <div class="box">
+                        <div class="value" id="hours">00</div>
+                        <div class="label">Hours</div>
+                    </div>
+                    <div class="box">
+                        <div class="value" id="minutes">00</div>
+                        <div class="label">Minutes</div>
+                    </div>
+                    <div class="box">
+                        <div class="value" id="seconds">00</div>
+                        <div class="label">Seconds</div>
+                    </div>
                 </div>
-                <div class="box">
-                    <div class="value">00</div>
-                    <div class="label">Hours</div>
-                </div>
-                <div class="box">
-                    <div class="value">00</div>
-                    <div class="label">Minutes</div>
-                </div>
-                <div class="box">
-                    <div class="value">00</div>
-                    <div class="label">Seconds</div>
-                </div>
-            </div>
-            <button class="reg-btn">Register Now</button>
-            <button class="view">View all contests <i class="fas fa-arrow-right"></i></button>
+
+                <form method="POST" style="display: inline;">
+                    <?php if ($isRegisteredForNext): ?>
+                        <button type="button" class="reg-btn registered" disabled>
+                            <i class="fas fa-check"></i> Already Registered
+                        </button>
+                    <?php elseif ($is_logged_in): ?>
+                        <button type="submit" name="register_next_contest" class="reg-btn">Register Now</button>
+                    <?php else: ?>
+                        <button type="button" class="reg-btn" onclick="openModal('login'); return false;">Register Now</button>
+                    <?php endif; ?>
+                </form>
+            <?php else: ?>
+                <div class="subheader">No upcoming contests</div>
+                <p style="color: #bfd4f3; text-align: center; margin: 2rem 0;">Check back soon for upcoming contests!</p>
+            <?php endif; ?>
+            
+            <form action="contests.php"> <button class="view">View all contests <i class="fas fa-arrow-right"></i></button></form>
         </div>
     </section>
 
