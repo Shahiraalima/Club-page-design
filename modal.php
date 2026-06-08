@@ -137,3 +137,35 @@
     </form>
   </div>
 </div>
+
+<!-- Edit Leaderboard Entry Modal -->
+<div id="editLeaderboardModal" class="modal">
+  <div class="modal-content">
+
+    <button class="close-btn" onclick="closeModal('editLeaderboard')">&times;</button>
+
+    <h2>Edit Leaderboard Entry</h2>
+
+    <form method="POST" action="lb.php" class="modal-form">
+      <input type="hidden" name="l_id" id="editL_id">
+
+      <div class="input-group">
+        <label>Handle</label>
+        <input type="text" name="handle" id="editHandle" required>
+      </div>
+
+      <div class="input-group">
+        <label>Rating</label>
+        <input type="number" name="rating" id="editRating" min="0">
+      </div>
+
+      <div class="input-group">
+        <label>Problems Solved</label>
+        <input type="number" name="solved" id="editSolved" min="0">
+      </div>
+
+      <button type="submit" name="update_entry" class="submit-btn">Update Entry</button>
+
+    </form>
+  </div>
+</div>

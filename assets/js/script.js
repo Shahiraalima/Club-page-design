@@ -93,6 +93,15 @@ function openEditModal(userId, role) {
     openModal('edit');
 }
 
+function openEditLeaderboardModal(entry) {
+    document.getElementById("editL_id").value = entry.l_id;
+    document.getElementById("editHandle").value = entry.handle;
+    document.getElementById("editRating").value = entry.rating || 0;
+    document.getElementById("editSolved").value = entry.solved || 0;
+
+    openModal('editLeaderboard');
+}
+
 function closeModal(modalName) {
   const modal = document.getElementById(modalName + 'Modal');
   const backdrop = document.getElementById('modalBackdrop');

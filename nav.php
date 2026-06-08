@@ -49,7 +49,7 @@
               <?php
               if ($_SESSION['role'] === 'Admin'):
               ?>
-                <a href="admin_dashboard.php"> Admin Dashboard</a>
+                <a href="admin_dashboard.php?tab=users"> Admin Dashboard</a>
               <?php endif; ?>
 
               <a href="logout.php">Logout</a>

@@ -1,6 +1,4 @@
 <?php
-session_start();
-
 include 'config/database.php';
 
 $page = max(1, (int)($_GET['page'] ?? 1));
@@ -9,11 +7,11 @@ $offset = ($page - 1) * $perPage;
 
 $tab = $_GET['tab'];
 
-$fetchQuery = ($tab === 'all') ? "SELECT * FROM users ORDER BY created_at ASC LIMIT $perPage OFFSET $offset" : "SELECT * FROM users where is_approved = 0 ORDER BY created_at ASC LIMIT $perPage OFFSET $offset";
+$fetchQuery = ($tab === 'users') ? "SELECT * FROM users ORDER BY created_at ASC LIMIT $perPage OFFSET $offset" : "SELECT * FROM users where is_approved = 0 ORDER BY created_at ASC LIMIT $perPage OFFSET $offset";
 
 $table = mysqli_query($connection, $fetchQuery);
 
-$countQuery = ($tab === 'all') ? "SELECT count(*) as total FROM users" : "SELECT count(*) as total FROM users where is_approved = 0";
+$countQuery = ($tab === 'users') ? "SELECT count(*) as total FROM users" : "SELECT count(*) as total FROM users where is_approved = 0";
 
 $totalResult = mysqli_query($connection, $countQuery);
 $totalRow = mysqli_fetch_assoc($totalResult);
@@ -74,27 +72,6 @@ if (isset($_POST['change_role'])) {
 </head>
 
 <body>
-  <?php include 'nav.php'; ?>
-  <main class="admin-container">
-    <div class="admin-header">
-      <a href="admin_dashboard.php" style="text-decoration: none;">
-        <h2><i class="fas fa-chart-line"></i> Admin Dashboard</h2>
-      </a>
-      <p>Welcome back, <?php echo htmlspecialchars($_SESSION['username']); ?>!</p>
-    </div>
-
-
-    <div class="subheader">
-      <i class="fas fa-list"></i>
-      <?php if ($tab === 'all'): ?>
-        All users
-      <?php else: ?>
-        Pendings
-      <?php endif; ?>
-    </div>
-
-
-
 
     <div class="table-container">
       <table class="container">
@@ -134,28 +111,27 @@ if (isset($_POST['change_role'])) {
                       <input type="hidden" name="user_id" value="<?php echo $row['user_id']; ?>">
 
                       <?php if (!$row['is_approved']): ?>
-                        <button type="submit" name="accept-btn">
+                        <button type="submit" name="accept-btn" title="Accept">
                           <i class="fas fa-check"></i>
                         </button>
 
-                        <button type="submit" name="reject-btn" onclick="return confirm('Reject this user?')">
+                        <button type="submit" name="reject-btn" onclick="return confirm('Reject this user?')" title="Reject">
                           <i class="fas fa-times"></i>
                         </button>
                       <?php endif; ?>
                     </form>
 
-                    <button name="edit-btn" onclick="openEditModal(<?php echo $row['user_id']; ?>,'<?php echo $row['role']; ?>')" style="height: 20px;">
+                    <button name="edit-btn" onclick="openEditModal(<?php echo $row['user_id']; ?>,'<?php echo $row['role']; ?>')" style="height: 20px;" title="Edit">
                       <i class="fas fa-edit"></i>
                     </button>
 
                     <form method="POST">
                       <input type="hidden" name="user_id" value="<?php echo $row['user_id']; ?>">
-                      <button type="submit" name="delete-btn" onclick="return confirm('Delete this user?')">
+                      <button type="submit" name="delete-btn" onclick="return confirm('Delete this user?')" title="Delete">
                         <i class="fas fa-trash"></i>
                       </button>
                     </form>
 
-                    </form>
                   </div>
                 </td>
               </tr>
@@ -204,7 +180,6 @@ if (isset($_POST['change_role'])) {
 
       </div>
     <?php endif; ?>
-  </main>
 
   <?php include 'modal.php'; ?>
 
