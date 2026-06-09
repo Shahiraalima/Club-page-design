@@ -64,6 +64,13 @@ if (isset($_POST['register_contest'])) {
   <section class="contests-section">
     <div class="contests-container">
 
+      <!-- Page Title -->
+      <div class="group-header">
+        <h1><i class="fas fa-laptop-code"></i> Contest Arena</h1>
+        <p>Join active coding contests and view previous results</p>
+      </div>
+
+
       <!-- Upcoming Contests -->
       <div class="contests-group">
         <div class="group-header">
@@ -98,7 +105,7 @@ if (isset($_POST['register_contest'])) {
                 <input type="hidden" name="contest_id" value="<?php echo $contest['contest_id']; ?>">
                 <?php if ($isRegistered): ?>
                   <button type="button" class="register-btn registered" disabled>
-                     Registered
+                    Registered
                   </button>
                 <?php elseif (isset($_SESSION['user_id'])): ?>
                   <button type="submit" name="register_contest" class="register-btn">Register</button>

@@ -72,8 +72,23 @@ if (isset($_POST['register_next_contest']) && $is_logged_in && $nextContest) {
                 <p class="sgipc-sub">A strong community of Competitive Programming enthusiasts at KUET</p>
             </div>
         </div>
+
+        
     </section>
 
+    <div class="flourish-divider">
+  <span class="line left"></span>
+  <span class="dots">
+    <span class="dot mini"></span>
+    <span class="dot small"></span>
+    <span class="dash"></span>
+    <span class="dot large"></span>
+    <span class="dash"></span>
+    <span class="dot small"></span>
+    <span class="dot mini"></span>
+  </span>
+  <span class="line right"></span>
+</div>
     <!-- Countdown for next contest -->
     <section class="countdown">
         <div>
@@ -280,14 +295,14 @@ if (isset($_POST['register_next_contest']) && $is_logged_in && $nextContest) {
         </div>
     </section>
 
-    <section class="blogs">
+    <!-- <section class="blogs">
         <div>
             <div class="header">Blogs & Resources</div>
             <div>
                 nothing yet
             </div>
         </div>
-    </section>
+    </section> -->
 
     <!-- Team section -->
     <section class="team">

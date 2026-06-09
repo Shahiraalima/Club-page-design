@@ -132,14 +132,77 @@ function openEditModal(userId, role) {
   openModal("edit");
 }
 
-function openEditLeaderboardModal(entry) {
-  document.getElementById("editL_id").value = entry.l_id;
-  document.getElementById("editHandle").value = entry.handle;
-  document.getElementById("editRating").value = entry.rating || 0;
-  document.getElementById("editSolved").value = entry.solved || 0;
-
+function openEditLeaderboardModal(l_id, handle, rating, solved) {
+  document.getElementById("editL_id").value = l_id;
+  document.getElementById("editLbHandle").value = handle;
+  document.getElementById("editLbRating").value = rating || 0;
+  document.getElementById("editLbSolved").value = solved || 0;
   openModal("editLeaderboard");
 }
+
+function openEditContestModal(con_id, title, start_at, duration, link) {
+  document.getElementById("editCon_id").value = con_id;
+  document.getElementById("editConTitle").value = title;
+  if (start_at) {
+    document.getElementById("editConStart").value = start_at.replace(" ", "T").substring(0, 16);
+  } else {
+    document.getElementById("editConStart").value = "";
+  }
+  document.getElementById("editConDuration").value = duration || 0;
+  document.getElementById("editConLink").value = link || "";
+  
+  openModal("editContest"); 
+}
+
+function openCreateContestModal() {
+  document.getElementById("newConTitle").value = "";
+  document.getElementById("newConStart").value = "";
+  document.getElementById("newConDuration").value = "";
+  document.getElementById("newConLink").value = "";
+
+  openModal("createContest");
+}
+
+/* Events Dashboard Modals */
+function openCreateEventModal() {
+  const modal = document.getElementById("eventModal");
+  if (!modal) return;
+
+  const form = document.getElementById("eventForm");
+  if (form) form.reset();
+
+  // Initialize fresh, blank form state configurations
+  document.getElementById("eventId").value = "";
+  document.getElementById("eventModalTitle").textContent = "Create New Event";
+  document.getElementById("eventSubmitBtn").name = "create_event";
+  document.getElementById("eventSubmitBtn").textContent = "Create Event";
+
+  openModal("event");
+}
+
+function openEditEventModal(id, title, date, type, location, duration, description) {
+  const modal = document.getElementById("eventModal");
+  document.getElementById("eventId").value = id;
+  document.getElementById("eventTitle").value = title;
+
+  if (date) {
+    document.getElementById("eventDate").value = date.replace(" ", "T").substring(0, 16);
+  } else {
+    document.getElementById("eventDate").value = "";
+  }
+
+  document.getElementById("eventType").value = type;
+  document.getElementById("eventLocation").value = location;
+  document.getElementById("eventDuration").value = duration;
+  document.getElementById("eventDescription").value = description;
+
+  document.getElementById("eventModalTitle").textContent = "Edit Event Details";
+  document.getElementById("eventSubmitBtn").name = "update_event";
+  document.getElementById("eventSubmitBtn").textContent = "Update Event";
+
+  openModal("event");
+}
+
 
 function closeModal(modalName) {
   const modal = document.getElementById(modalName + "Modal");

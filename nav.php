@@ -12,11 +12,11 @@
       <ul>
         <li><a href="index.php" name="hero" class="nav-link <?php echo ($currentPage === 'index.php') ? 'active' : '' ?>">Home</a></li>
 
-        <li><a href="contests.php" name="countdown" class="nav-link <?php echo ($currentPage === 'index.php' && (isset($_GET['section']) && $_GET['section'] === 'countdown')) ? 'active' : '' ?>">Contests</a></li>
+        <li><a href="contests.php" name="countdown" class="nav-link <?php echo ($currentPage === 'contests.php') ? 'active' : '' ?>">Contests</a></li>
 
-        <li><a href="lb.php" name="leaderboard" class="nav-link <?php echo ($currentPage === 'lb.php' || $currentPage === 'leaderboard.php') ? 'active' : '' ?>">Leaderboard</a></li>
+        <li><a href="lb.php" name="leaderboard" class="nav-link <?php echo ($currentPage === 'lb.php') ? 'active' : '' ?>">Leaderboard</a></li>
 
-        <li><a href="#events" name="events" class="nav-link <?php echo ($currentPage === 'index.php' && (isset($_GET['section']) && $_GET['section'] === 'events')) ? 'active' : '' ?>">Events</a></li>
+        <li><a href="events.php" name="events" class="nav-link <?php echo ($currentPage === 'events.php') ? 'active' : '' ?>">Events</a></li>
 
         <li><a href="#blogs" name="blogs" class="nav-link <?php echo ($currentPage === 'index.php' && (isset($_GET['section']) && $_GET['section'] === 'blogs')) ? 'active' : '' ?>">Blogs</a></li>
 

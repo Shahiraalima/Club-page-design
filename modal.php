@@ -146,26 +146,140 @@
 
     <h2>Edit Leaderboard Entry</h2>
 
-    <form method="POST" action="lb.php" class="modal-form">
+    <form method="POST" class="modal-form">
       <input type="hidden" name="l_id" id="editL_id">
 
       <div class="input-group">
         <label>Handle</label>
-        <input type="text" name="handle" id="editHandle" required>
+        <input type="text" name="handle" id="editLbHandle" required>
       </div>
 
       <div class="input-group">
         <label>Rating</label>
-        <input type="number" name="rating" id="editRating" min="0">
+        <input type="number" name="rating" id="editLbRating" min="0">
       </div>
 
       <div class="input-group">
         <label>Problems Solved</label>
-        <input type="number" name="solved" id="editSolved" min="0">
+        <input type="number" name="solved" id="editLbSolved" min="0">
       </div>
 
       <button type="submit" name="update_entry" class="submit-btn">Update Entry</button>
 
+    </form>
+  </div>
+</div>
+
+<div id="editContestModal" class="modal">
+  <div class="modal-content">
+
+    <button class="close-btn" onclick="closeModal('editContest')">&times;</button>
+
+    <h2>Edit Contest Entry</h2>
+
+    <form method="POST" class="modal-form">
+      <input type="hidden" name="con_id" id="editCon_id">
+
+      <div class="input-group">
+        <label>Title</label>
+        <input type="text" name="title" id="editConTitle" required>
+      </div>
+
+      <div class="input-group">
+        <label>Start At</label>
+        <input type="datetime-local" name="start_at" id="editConStart" required>
+      </div>
+
+      <div class="input-group">
+        <label>Duration (Minutes)</label>
+        <input type="number" name="duration" id="editConDuration" min="1" required>
+      </div>
+
+      <div class="input-group">
+        <label>Registration Link</label>
+        <input type="url" name="link" id="editConLink" placeholder="https://...">
+      </div>
+
+      <button type="submit" name="update_contest" class="submit-btn">Update Contest</button>
+
+    </form>
+  </div>
+</div>
+
+<div id="createContestModal" class="modal">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('createContest')">&times;</button>
+    <h2>Create New Contest</h2>
+
+    <form method="POST" class="modal-form">
+      <div class="input-group">
+        <label>Contest Title</label>
+        <input type="text" name="title" id="newConTitle" placeholder="e.g., CodeSprint 2026" required>
+      </div>
+
+      <div class="input-group">
+        <label>Start At</label>
+        <input type="datetime-local" name="start_at" id="newConStart" required>
+      </div>
+
+      <div class="input-group">
+        <label>Duration (Minutes)</label>
+        <input type="number" name="duration" id="newConDuration" min="1" placeholder="e.g., 120" required>
+      </div>
+
+      <div class="input-group">
+        <label>Registration Link</label>
+        <input type="url" name="link" id="newConLink" placeholder="https://vjudge.net/contest/...">
+      </div>
+
+      <button type="submit" name="submit_new_contest" class="submit-btn">Create Contest</button>
+    </form>
+  </div>
+</div>
+
+<div id="eventModal" class="modal">
+  <div class="modal-content modal-lg">
+    <button class="close-btn" onclick="closeModal('event')">&times;</button>
+    <h2 id="eventModalTitle">Create New Event</h2>
+
+    <form method="POST" id="eventForm" class="modal-form">
+      <input type="hidden" name="event_id" id="eventId">
+
+      <div class="input-group">
+        <label>Event Title *</label>
+        <input type="text" name="title" id="eventTitle" required>
+      </div>
+
+      <div class="form-row">
+        <div class="input-group">
+          <label>Date & Time</label>
+          <input type="datetime-local" name="date" id="eventDate">
+        </div>
+        <div class="input-group">
+          <label>Event Type</label>
+          <input type="text" name="type" id="eventType" placeholder="e.g. Workshop, Seminar">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="input-group">
+          <label>Location</label>
+          <input type="text" name="location" id="eventLocation" placeholder="e.g. Lab 3, Online Zoom">
+        </div>
+        <div class="input-group">
+          <label>Duration</label>
+          <input type="text" name="duration" id="eventDuration" placeholder="e.g. 2 hours, 3 days">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label>Description</label>
+        <textarea name="description" id="eventDescription" rows="4"></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" id="eventSubmitBtn" name="create_event" class="submit-btn">Create Event</button>
+      </div>
     </form>
   </div>
 </div>
