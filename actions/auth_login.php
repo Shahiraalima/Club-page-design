@@ -1,9 +1,9 @@
 <?php
 session_start();
-include 'config/database.php';
+include '../config/database.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-  header("Location: index.php");
+  header("Location: ../index.php");
   exit;
 }
 
@@ -23,7 +23,7 @@ if ($user && password_verify($password, $user['password_hash'])) {
 
   echo "
     <script>
-        window.location.href = 'index.php';
+        window.location.href = '../index.php';
     </script>
     ";
   exit;
@@ -31,7 +31,7 @@ if ($user && password_verify($password, $user['password_hash'])) {
   echo "
     <script>
         alert('Invalid email or password');
-        window.location.href = 'index.php';
+        window.location.href = '../index.php';
     </script>
     ";
   exit;

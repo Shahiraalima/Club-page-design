@@ -15,23 +15,30 @@ $nextContest = mysqli_fetch_assoc($nextContestResult);
 
 $isRegisteredForNext = false;
 if ($is_logged_in && $nextContest) {
-  $checkRegQuery = "SELECT * FROM contest_reg WHERE user_id = ? AND contest_id = ?";
-  $stmt = $connection->prepare($checkRegQuery);
-  $stmt->bind_param("ii", $_SESSION['user_id'], $nextContest['contest_id']);
-  $stmt->execute();
-  $isRegisteredForNext = $stmt->get_result()->num_rows > 0;
-  $stmt->close();
+    $checkRegQuery = "SELECT * FROM contest_reg WHERE user_id = ? AND contest_id = ?";
+    $stmt = $connection->prepare($checkRegQuery);
+    $stmt->bind_param("ii", $_SESSION['user_id'], $nextContest['contest_id']);
+    $stmt->execute();
+    $isRegisteredForNext = $stmt->get_result()->num_rows > 0;
+    $stmt->close();
 }
 
 if (isset($_POST['register_next_contest']) && $is_logged_in && $nextContest) {
-  $userId = $_SESSION['user_id'];
-  $contestId = $nextContest['contest_id'];
-  $regQuery = "INSERT IGNORE INTO contest_reg (user_id, contest_id) VALUES (?, ?)";
-  $stmt = $connection->prepare($regQuery);
-  $stmt->bind_param("ii", $userId, $contestId);
-  $stmt->execute();
-  $stmt->close();
-  $isRegisteredForNext = true;
+    $userId = $_SESSION['user_id'];
+    $contestId = $nextContest['contest_id'];
+    $regQuery = "INSERT IGNORE INTO contest_reg (user_id, contest_id) VALUES (?, ?)";
+    $stmt = $connection->prepare($regQuery);
+    $stmt->bind_param("ii", $userId, $contestId);
+    $stmt->execute();
+    $stmt->close();
+    $isRegisteredForNext = true;
+}
+
+$eventsQuery = "SELECT * FROM events ORDER BY event_date DESC";
+$eventsResult = mysqli_query($connection, $eventsQuery);
+$events = [];
+while ($row = mysqli_fetch_assoc($eventsResult)) {
+    $events[] = $row;
 }
 ?>
 
@@ -50,10 +57,14 @@ if (isset($_POST['register_next_contest']) && $is_logged_in && $nextContest) {
 
 <body>
     <!-- Navigation Bar with Club Logo -->
-    <?php include 'nav.php'; ?>
+    <?php
+    include 'components/nav.php';
+    include 'components/modals/auth_modals.php';
+    ?>
 
     <!-- Hero Section -->
     <section class="hero">
+
         <img src="images/sgipc.png" class="bg-image">
         <img src="./images/codeforces.png" class="node cf">
         <img src="./images/codechef.png" class="node cc">
@@ -73,27 +84,28 @@ if (isset($_POST['register_next_contest']) && $is_logged_in && $nextContest) {
             </div>
         </div>
 
-        
     </section>
 
     <div class="flourish-divider">
-  <span class="line left"></span>
-  <span class="dots">
-    <span class="dot mini"></span>
-    <span class="dot small"></span>
-    <span class="dash"></span>
-    <span class="dot large"></span>
-    <span class="dash"></span>
-    <span class="dot small"></span>
-    <span class="dot mini"></span>
-  </span>
-  <span class="line right"></span>
-</div>
+        <span class="line left"></span>
+        <span class="dots">
+            <span class="dot mini"></span>
+            <span class="dot small"></span>
+            <span class="dash"></span>
+            <span class="dot large"></span>
+            <span class="dash"></span>
+            <span class="dot small"></span>
+            <span class="dot mini"></span>
+        </span>
+        <span class="line right"></span>
+    </div>
+
+
     <!-- Countdown for next contest -->
     <section class="countdown">
         <div>
             <div class="header"><i class="fas fa-clock" style="font-size: 1.5rem;"></i> Next Contest </div>
-            
+
             <?php if ($nextContest): ?>
                 <div class="subheader"><?php echo htmlspecialchars($nextContest['title']); ?></div>
                 <div class="timer" id="countdown" data-contest-time="<?php echo strtotime($nextContest['start_at']) * 1000; ?>">
@@ -118,7 +130,7 @@ if (isset($_POST['register_next_contest']) && $is_logged_in && $nextContest) {
                 <form method="POST" style="display: inline;">
                     <?php if ($isRegisteredForNext): ?>
                         <button type="button" class="reg-btn registered" disabled>
-                            <i class="fas fa-check"></i> Already Registered
+                           Registered
                         </button>
                     <?php elseif ($is_logged_in): ?>
                         <button type="submit" name="register_next_contest" class="reg-btn">Register Now</button>
@@ -130,7 +142,7 @@ if (isset($_POST['register_next_contest']) && $is_logged_in && $nextContest) {
                 <div class="subheader">No upcoming contests</div>
                 <p style="color: #bfd4f3; text-align: center; margin: 2rem 0;">Check back soon for upcoming contests!</p>
             <?php endif; ?>
-            
+
             <form action="contests.php"> <button class="view">View all contests <i class="fas fa-arrow-right"></i></button></form>
         </div>
     </section>
@@ -183,7 +195,7 @@ if (isset($_POST['register_next_contest']) && $is_logged_in && $nextContest) {
                 </table>
             </div>
 
-            <form action="lb.php"> <button class="view">View Full Leaderboard <i class="fas fa-arrow-right"></i></button></form>
+            <form action="leaderboard.php"> <button class="view">View Full Leaderboard <i class="fas fa-arrow-right"></i></button></form>
 
         </div>
     </section>
@@ -195,103 +207,29 @@ if (isset($_POST['register_next_contest']) && $is_logged_in && $nextContest) {
 
             <div class="swiper">
                 <div class="swiper-wrapper">
-                    <div class="cards swiper-slide">
-                        <div class="card-top">
-                            <span class="badge">Workshop</span>
-                            <span class="when">Past</span>
-                        </div>
-                        <div class="event-title">
-                            <h2>Data Structures</h3>
-                        </div>
-                        <div class="event-details">
-                            <p><i class="far fa-calendar"></i>2026-04-17</p>
-                            <p><i class="fa-light fa-clock"></i> 2 hours</p>
-                        </div>
-                        <button class="register-btn">View</button>
-                    </div>
 
-                    <div class="cards swiper-slide">
-                        <div class="card-top">
-                            <span class="badge">Workshop</span>
-                            <span class="when">Past</span>
+                    <?php foreach ($events as $event): ?>
+                        <div class="cards swiper-slide">
+                            <div class="card-top">
+                                <span class="badge"><?php echo htmlspecialchars($event['type']); ?></span>
+                                <span class="when"><?php echo (strtotime($event['event_date']) < time()) ? 'Past' : 'Upcoming'; ?></span>
+                            </div>
+                            <div class="event-title">
+                                <h2><?php echo htmlspecialchars($event['title']); ?></h2>
+                            </div>
+                            <div class="event-details">
+                                <p><i class="far fa-calendar"></i> <?php echo date('Y-m-d', strtotime($event['event_date'])); ?></p>
+                                <p><i class="far fa-clock"></i> <?php echo htmlspecialchars($event['duration_minutes']); ?> minutes</p>
+                            </div>
                         </div>
-                        <div class="event-title">
-                            <h2>Recursion, Binary Search, Bit Hacks</h3>
-                        </div>
-                        <div class="event-details">
-                            <p><i class="fa-light fa-calendar"></i> 2026-02-16</p>
-                            <p><i class="fa-light fa-clock"></i> 3 hours</p>
-                        </div>
-                        <button class="register-btn">View</button>
-                    </div>
+                    <?php endforeach; ?>
 
-                    <div class="cards swiper-slide">
-                        <div class="card-top">
-                            <span class="badge">Workshop</span>
-                            <span class="when">Past</span>
-                        </div>
-                        <div class="event-title">
-                            <h2>Number Theory</h3>
-                        </div>
-                        <div class="event-details">
-                            <p><i class="fa-light fa-calendar"></i>2026-01-06</p>
-                            <p><i class="fa-light fa-clock"></i> 3 hours</p>
-                        </div>
-                        <button class="register-btn">View</button>
-                    </div>
-
-                    <div class="cards swiper-slide">
-                        <div class="card-top">
-                            <span class="badge">Event</span>
-                            <span class="when">Past</span>
-                        </div>
-                        <div class="event-title">
-                            <h2>SGIPC GENESIS</h3>
-                        </div>
-                        <div class="event-details">
-                            <p><i class="fa-light fa-calendar"></i> 2025-09-12</p>
-                            <p><i class="fa-light fa-clock"></i></i> 3 hours</p>
-                        </div>
-                        <button class="register-btn">View</button>
-                    </div>
-
-                    <div class="cards swiper-slide">
-                        <div class="card-top">
-                            <span class="badge">Event</span>
-                            <span class="when">Past</span>
-                        </div>
-                        <div class="event-title">
-                            <h2>SGIPC GENESIS</h3>
-                        </div>
-                        <div class="event-details">
-                            <p><i class="fa-light fa-calendar"></i> 2025-09-12</p>
-                            <p><i class="fa-light fa-clock"></i></i> 3 hours</p>
-                        </div>
-                        <button class="register-btn">View</button>
-                    </div>
-
-                    <div class="cards swiper-slide">
-                        <div class="card-top">
-                            <span class="badge">Event</span>
-                            <span class="when">Past</span>
-                        </div>
-                        <div class="event-title">
-                            <h2>SGIPC GENESIS</h3>
-                        </div>
-                        <div class="event-details">
-                            <p><i class="fa-light fa-calendar"></i> 2025-09-12</p>
-                            <p><i class="fa-light fa-clock"></i></i> 3 hours</p>
-                        </div>
-                        <button class="register-btn">View Details</button>
-                    </div>
                 </div>
-
                 <div class="swiper-pagination"></div>
                 <div class="swiper-button-prev"></div>
                 <div class="swiper-button-next"></div>
             </div>
-
-            <button class="view">View More <i class="fas fa-arrow-right"></i></button>
+            <form action="events.php"> <button class="view">View all events <i class="fas fa-arrow-right"></i></button></form>
         </div>
     </section>
 
@@ -428,7 +366,6 @@ if (isset($_POST['register_next_contest']) && $is_logged_in && $nextContest) {
         </ul>
     </footer>
 
-    <?php include 'modal.php'; ?>
 
     <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
     <script>

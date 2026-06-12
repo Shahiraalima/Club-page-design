@@ -1,4 +1,3 @@
-@import "style.css";
 
 .countdown {
   & {
@@ -91,7 +90,7 @@
 
   .reg-btn:disabled,
   .reg-btn.registered {
-    background-color: #10b981;
+    background-color: var(--c-bg);
     color: white;
     cursor: not-allowed;
     opacity: 0.8;

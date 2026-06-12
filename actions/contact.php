@@ -1,9 +1,9 @@
 <?php
 
-include 'config/database.php';
+include '../config/database.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-  header("Location: index.php");
+  header("Location: ../index.php");
   exit;
 }
 
@@ -13,17 +13,14 @@ $subject = trim($_POST['subject'] ?? '');
 $message = trim($_POST['message'] ?? '');
 
 
-$stmt = $connection->prepare(
-  "INSERT INTO contact (name, email, subject, message)
-   VALUES (?, ?, ?, ?)"
-);
+$stmt = $connection->prepare("INSERT INTO contact (name, email, subject, message) VALUES (?, ?, ?, ?)");
 $stmt->bind_param('ssss', $name, $email, $subject, $message);
 
 if ($stmt->execute()) {
   echo "
     <script>
         alert('Message submitted successfully.');
-        window.location.href = 'index.php';
+        window.location.href = '../index.php';
     </script>
     ";
   exit;
@@ -32,3 +29,5 @@ if ($stmt->execute()) {
 }
 $stmt->close();
 $connection->close();
+?>
+

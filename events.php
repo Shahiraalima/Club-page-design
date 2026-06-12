@@ -32,11 +32,11 @@ while ($row = mysqli_fetch_assoc($pastResult)) {
 </head>
 
 <body>
-  <?php include 'nav.php'; ?>
-  <?php include 'modal.php'; ?>
+  <?php include 'components/nav.php'; ?>
+  <?php include 'components/modals/event_modal.php'; ?>
 
-  <section class="contests-section">
-    <div class="contests-container">
+  <section class="events-section">
+    <div class="events-container">
       <!-- Page Title -->
       <div class="group-header">
         <h1><i class="fas fa-calendar-alt"></i> Events & Workshops</h1>
@@ -194,6 +194,10 @@ while ($row = mysqli_fetch_assoc($pastResult)) {
 
     </div>
   </section>
+
+   <script>
+    <?php echo file_get_contents('assets/js/script.js'); ?>
+  </script>
 </body>
 
 </html>

@@ -1,8 +1,35 @@
 <?php
 session_start();
-include 'queries.php';
-?>
+include 'config/database.php';
+include 'actions/process_lb.php';
 
+
+$search = trim($_GET['search'] ?? '');
+
+$page = max(1, (int)($_GET['page'] ?? 1));
+$perPage = 10;
+$offset = ($page - 1) * $perPage;
+
+$sql_where = '';
+
+if ($search !== '') {
+  $searchEscaped = mysqli_real_escape_string($connection, $search);
+
+  $sql_where = "WHERE u.username LIKE '%$searchEscaped%' OR lb.handle LIKE '%$searchEscaped%'";
+}
+
+$fetchLbQuery = "SELECT lb.*, u.username, @rank := @rank + 1 AS rank FROM leaderboard lb LEFT JOIN users u USING(user_id) CROSS JOIN (SELECT @rank := 0) r $sql_where ORDER BY rank ASC LIMIT $perPage OFFSET $offset";
+
+$leaderboardTable = mysqli_query($connection, $fetchLbQuery);
+
+$countLbQuery = "SELECT COUNT(*) AS total FROM leaderboard lb LEFT JOIN users u USING(user_id) $sql_where";
+
+$totalResult = mysqli_query($connection, $countLbQuery);
+$totalRow = mysqli_fetch_assoc($totalResult);
+$total = (int)$totalRow['total'];
+
+$totalPages = ceil($total / $perPage);
+?>
 
 
 <!DOCTYPE html>
@@ -11,14 +38,17 @@ include 'queries.php';
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Leaderboard</title>
+  <title>Leaderboard - SGIPC</title>
   <link rel="stylesheet" href="assets/css/main.css">
-
   <script src="https://kit.fontawesome.com/51da783424.js" crossorigin="anonymous"></script>
 </head>
 
 <body>
-  <?php include 'nav.php'; ?>
+  <?php
+  include 'components/nav.php';
+  include 'components/modals/leaderboard_modals.php';
+  ?>
+
   <section class="leaderboard">
     <div>
       <div class="header" style="margin-top: 80px;">Club Leaderboard</div>
@@ -27,6 +57,7 @@ include 'queries.php';
       </div>
 
       <form method="GET">
+
         <div class="search-join">
           <div class="search-group">
             <input
@@ -41,13 +72,20 @@ include 'queries.php';
 
           <div class="join-group">
             <?php if (!empty($_SESSION['user_id'])): ?>
-              <button type="submit" name="join-btn" class="join-btn" onclick="openModal('join'); return false;">Join Leaderboard</button>
+              <button
+                type="submit"
+                name="join-btn"
+                class="join-btn"
+                onclick="openModal('join'); return false;">
+                Join Leaderboard</button>
             <?php endif; ?>
           </div>
         </div>
+
       </form>
 
       <div class="table-container">
+
         <table class="container">
           <thead>
             <tr>
@@ -61,9 +99,9 @@ include 'queries.php';
 
           <tbody>
 
-            <?php if (mysqli_num_rows($table) > 0): ?>
+            <?php if (mysqli_num_rows($leaderboardTable) > 0): ?>
 
-              <?php while ($row = mysqli_fetch_assoc($table)): ?>
+              <?php while ($row = mysqli_fetch_assoc($leaderboardTable)): ?>
 
                 <tr>
                   <td><?php echo $row['rank']; ?></td>
@@ -120,7 +158,6 @@ include 'queries.php';
     </div>
   </section>
 
-  <?php include 'modal.php'; ?>
   <script>
     <?php echo file_get_contents('assets/js/script.js'); ?>
   </script>

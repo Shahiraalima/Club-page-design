@@ -90,6 +90,10 @@ window.addEventListener("scroll", () => {
     }
   });
 
+  if (current === 'team' || current === 'quick-section') {
+    current = 'about';
+  }
+
   navLinks.forEach((link) => {
     link.classList.remove("active");
     if (link.getAttribute("name") === current) {

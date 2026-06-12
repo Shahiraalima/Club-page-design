@@ -1,9 +1,9 @@
 <?php
 
-include 'config/database.php';
+include '../config/database.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-  header("Location: index.php");
+  header("Location: ../index.php");
   exit;
 }
 
@@ -20,7 +20,7 @@ if (!preg_match('/^[A-Za-z0-9._%+-]+@stud\.kuet\.ac\.bd$/', $email)) {
   echo "
     <script>
         alert('Please use your KUET academic email address.');
-        window.location.href = 'index.php';
+        window.location.href = '../index.php';
     </script>
     ";
     exit;
@@ -34,24 +34,21 @@ if ($stmt->num_rows > 0) {
   echo "
     <script>
         alert('Email or username already in use.');
-        window.location.href = 'index.php';
+        window.location.href = '../index.php';
     </script>
     ";
   exit;
 }
 $stmt->close();
 
-$stmt = $connection->prepare(
-  "INSERT INTO users (username, fullname, email, password_hash, role, is_approved)
-   VALUES (?, ?, ?, ?, 'Member', 0)"
-);
+$stmt = $connection->prepare("INSERT INTO users (username, fullname, email, password_hash, role, is_approved) VALUES (?, ?, ?, ?, 'Member', 0)");
 $stmt->bind_param('ssss', $username, $fullname, $email, $pass_hash);
 
 if ($stmt->execute()) {
   echo "
     <script>
         alert('Registration successful. Your account is pending admin approval.');
-        window.location.href = 'index.php';
+        window.location.href = '../index.php';
     </script>
     ";
   exit;
@@ -62,3 +59,4 @@ $stmt->close();
 $connection->close();
 
 endif;
+?>

@@ -1,6 +1,6 @@
 <header>
   <nav>
-    <span><a href="#" class="logo-heading">SGIPC</a></span>
+    <span><a href="" class="logo-heading">SGIPC</a></span>
 
     <?php $currentPage = basename($_SERVER['PHP_SELF']); ?>
     <div class="nav-right">
@@ -12,21 +12,21 @@
       <ul>
         <li><a href="index.php" name="hero" class="nav-link <?php echo ($currentPage === 'index.php') ? 'active' : '' ?>">Home</a></li>
 
-        <li><a href="contests.php" name="countdown" class="nav-link <?php echo ($currentPage === 'contests.php') ? 'active' : '' ?>">Contests</a></li>
+        <li><a href="contests.php" name="contests" class="nav-link <?php echo ($currentPage === 'contests.php') ? 'active' : '' ?>">Contests</a></li>
 
-        <li><a href="lb.php" name="leaderboard" class="nav-link <?php echo ($currentPage === 'lb.php') ? 'active' : '' ?>">Leaderboard</a></li>
+        <li><a href="leaderboard.php" name="leaderboard" class="nav-link <?php echo ($currentPage === 'leaderboard.php') ? 'active' : '' ?>">Leaderboard</a></li>
 
-        <li><a href="events.php" name="events" class="nav-link <?php echo ($currentPage === 'events.php') ? 'active' : '' ?>">Events</a></li>
+        <li><a href="events.php" name="events-section" class="nav-link <?php echo ($currentPage === 'events.php') ? 'active' : '' ?>">Events</a></li>
 
-        <li><a href="#blogs" name="blogs" class="nav-link <?php echo ($currentPage === 'index.php' && (isset($_GET['section']) && $_GET['section'] === 'blogs')) ? 'active' : '' ?>">Blogs</a></li>
+        <li><a href="" name="blogs" class="nav-link <?php echo ($currentPage === 'index.php' && (isset($_GET['section']) && $_GET['section'] === 'blogs')) ? 'active' : '' ?>">Blogs</a></li>
 
-        <li><a href="#about" name="about" class="nav-link <?php echo ($currentPage === 'index.php' && (isset($_GET['section']) && $_GET['section'] === 'about')) ? 'active' : '' ?>">About</a></li>
+        <li><a href="" name="about" class="nav-link <?php echo ($currentPage === 'index.php' && (isset($_GET['section']) && $_GET['section'] === 'about')) ? 'active' : '' ?>">About</a></li>
 
         <?php if (!isset($_SESSION['user_id'])): ?>
 
-          <li><a href="#" class="nav-link" onclick="openModal('login'); return false;">Login</a></li>
+          <li><a href="" class="nav-link" onclick="openModal('login'); return false;">Login</a></li>
 
-          <li><a href="#" class="nav-link" onclick="openModal('register'); return false;">Register</a></li>
+          <li><a href="" class="nav-link" onclick="openModal('register'); return false;">Register</a></li>
 
         <?php endif; ?>
 
@@ -52,7 +52,7 @@
                 <a href="admin_dashboard.php?tab=users"> Admin Dashboard</a>
               <?php endif; ?>
 
-              <a href="logout.php">Logout</a>
+              <a href="actions/auth_logout.php">Logout</a>
 
             </div>
 
